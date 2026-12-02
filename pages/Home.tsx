@@ -221,7 +221,7 @@ const Home: React.FC = () => {
     setTimeout(() => setToastMessage(null), 4000);
   };
   const seoTitle = selectedCategory === 'All'
-    ? `AI Master Tools — Compare ${TOOL_COUNT}+ AI Tools by Price & Use Case (2026)`
+    ? `AI Master Tools — Compare ${TOOL_COUNT}+ AI Tools Free (2026)`
     : `Best ${selectedCategory} AI Tools (2026) — Compared & Ranked`;
 
   const seoDesc = selectedCategory === 'All'
