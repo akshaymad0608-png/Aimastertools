@@ -11,7 +11,13 @@
     { "source": "/blog/mastering-midjourney-v7-prompt-guide", "destination": "/blog", "permanent": true },
     { "source": "/blog/code-generation-models-compared-claude-vs-gpt-4", "destination": "/blog", "permanent": true },
     { "source": "/blog/how-to-build-rag-applications-with-langchain", "destination": "/blog", "permanent": true },
-    { "source": "/blog/ai-in-education-personalized-learning-at-scale", "destination": "/blog", "permanent": true }
+    { "source": "/blog/ai-in-education-personalized-learning-at-scale", "destination": "/blog", "permanent": true },
+    { "source": "/best/ai-image-generators", "destination": "/best-ai-image-generators.html", "permanent": true },
+    { "source": "/workflows/s1", "destination": "/workflows", "permanent": true },
+    { "source": "/workflows/s2", "destination": "/workflows", "permanent": true },
+    { "source": "/workflows/s3", "destination": "/workflows", "permanent": true },
+    { "source": "/workflows/s4", "destination": "/workflows", "permanent": true },
+    { "source": "/free/gaming-and-entertainment", "destination": "/free", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
