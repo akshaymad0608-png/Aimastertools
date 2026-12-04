@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu, X, Sun, Moon, Compass, Grid, Code, GitMerge, Sparkles, FileText, Layers,
-  Search, Bookmark, Wallet, Gift, Columns2, ChevronDown,
+  Search, Bookmark, Wallet, Gift, Columns2, ChevronDown, PlusCircle,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -55,7 +55,10 @@ const NAV_GROUPS = [
 ];
 
 /** Top-level links with nothing to group under them. */
-const FLAT_LINKS = [{ name: 'Blog', to: '/blog', icon: FileText }];
+const FLAT_LINKS = [
+  { name: 'Blog', to: '/blog', icon: FileText },
+  { name: 'List your tool', to: '/submit-tool', icon: PlusCircle },
+];
 
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
