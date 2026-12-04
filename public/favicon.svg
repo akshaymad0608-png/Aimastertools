@@ -1,18 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="AI Master Tools">
-  <!--
-    The same index-card mark as components/Logo.tsx, redrawn for 16px.
-
-    The in-page mark is a light card with a coloured spine and three ruled
-    lines. At favicon size that reads as grey mush, so the values invert: the
-    card becomes the solid shape and the rules become the negative space. Same
-    idea, one that survives being 16 pixels wide.
-
-    Fixed colours, not tokens — this renders in browser chrome, where the page's
-    custom properties do not exist.
-  -->
-  <rect width="48" height="48" rx="10" fill="#ab260e"/>
-  <rect x="9" y="10" width="5" height="28" rx="2.5" fill="#f7f6f4"/>
-  <rect x="18" y="14" width="21" height="4.5" rx="2.25" fill="#f7f6f4"/>
-  <rect x="18" y="21.75" width="21" height="4.5" rx="2.25" fill="#f7f6f4" opacity="0.62"/>
-  <rect x="18" y="29.5" width="12" height="4.5" rx="2.25" fill="#f7f6f4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+  <rect width="100" height="100" rx="20" fill="#b02a63"/>
+  <g transform="translate(50 50) scale(0.8) translate(-99 -78)">
+    <path d="M56.9 106H74.7L79.1 96.7H98L99.2 106H116.5L106.7 49.3H85.3ZM84.7 84.5 85 84C88.2 77.1 91.2 70.5 94.1 63.6C94.8 70.5 95.6 77.1 96.5 84L96.5 84.5ZM142.8 49.3H127L117.5 106H133.4Z" fill="#ffffff"/>
+  </g>
 </svg>
