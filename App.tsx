@@ -31,6 +31,7 @@ const Categories = lazy(() => import('./pages/Categories'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const Careers = lazy(() => import('./pages/Careers'));
+const SubmitTool = lazy(() => import('./pages/SubmitTool'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const AffiliateDisclosurePage = lazy(() => import('./pages/shopping/AffiliateDisclosurePage'));
@@ -133,6 +134,7 @@ function App() {
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/affiliate-disclosure" element={<AffiliateDisclosurePage />} />
                     <Route path="/careers" element={<Careers />} />
+                    <Route path="/submit-tool" element={<SubmitTool />} />
                     <Route path="/collections" element={<Collections />} />
                     <Route path="/collections/:slug" element={<CollectionDetail />} />
                     <Route path="/discover" element={<Discover />} />

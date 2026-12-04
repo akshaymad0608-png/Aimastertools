@@ -649,6 +649,12 @@ const LEGAL_ROUTES = [
     title: 'Careers at AI Master Tools — Open Roles and Contact',
     description: 'Open roles at AI Master Tools and how to get in touch about working on the directory, its reviews and the tooling behind them. No listings right now.',
   },
+  {
+    path: '/submit-tool',
+    heading: 'List your AI tool',
+    title: 'List Your AI Tool on AI Master Tools — One-Time Fee',
+    description: 'Add your AI tool to the AI Master Tools directory for a one-time fee. Every submission is reviewed by hand and the payment is refunded if it is declined.',
+  },
 ];
 
 /* ------------------------------------------------------- free tools hub -- */
@@ -1145,6 +1151,7 @@ for (const route of routes) {
       ['/about', 'About'],
       ['/contact', 'Contact'],
       ['/careers', 'Careers'],
+      ['/submit-tool', 'List your tool'],
       ['/affiliate-disclosure', 'Affiliate disclosure'],
       ['/privacy', 'Privacy'],
       ['/terms', 'Terms'],
