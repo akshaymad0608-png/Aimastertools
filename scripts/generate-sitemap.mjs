@@ -294,6 +294,7 @@ const urls = [
   { loc: '/contact', changefreq: 'yearly', priority: '0.4', from: ['pages/Contact.tsx'] },
   { loc: '/affiliate-disclosure', changefreq: 'yearly', priority: '0.2', from: SRC_APP },
   { loc: '/careers', changefreq: 'monthly', priority: '0.3', from: SRC_APP },
+  { loc: '/submit-tool', changefreq: 'monthly', priority: '0.4', from: ['pages/SubmitTool.tsx'] },
   { loc: '/privacy', changefreq: 'yearly', priority: '0.2', from: SRC_APP },
   { loc: '/terms', changefreq: 'yearly', priority: '0.2', from: SRC_APP },
 

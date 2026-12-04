@@ -37,6 +37,7 @@ const COLUMNS = [
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
       { label: 'Careers', to: '/careers' },
+      { label: 'List your tool', to: '/submit-tool' },
       { label: 'Affiliate disclosure', to: '/affiliate-disclosure' },
       { label: 'Privacy policy', to: '/privacy' },
       { label: 'Terms of service', to: '/terms' },
