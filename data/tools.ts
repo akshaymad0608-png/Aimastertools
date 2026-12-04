@@ -13896,6 +13896,66 @@ const _MOCK_TOOLS: Tool[] = [
       "featured": false,
       "dateAdded": "2026-08-21T00:00:00.000Z",
       "domain": "superwhisper.com"
+  },
+    {
+      "id": "ai-trend-video",
+      "name": "AI Trend Video",
+      "description": "Turns a motion template and your own photo into a short vertical video clip for social edits. Generation uses credits, sold as one-time packs and monthly plans.",
+      "category": "Video & Audio Generation",
+      "url": "https://aitrendvideo.net/",
+      "pricing": "Usage Based",
+      "rating": 0,
+      "featured": false,
+      "dateAdded": "2026-12-04T00:00:00.000Z",
+      "domain": "aitrendvideo.net"
+  },
+    {
+      "id": "ai-character-swap",
+      "name": "AI Character Swap",
+      "description": "Try a different character look on the same action: upload a source clip and a character reference to compare designs. Generation uses purchased credits.",
+      "category": "Video & Audio Generation",
+      "url": "https://aicharacterswap.org/",
+      "pricing": "Usage Based",
+      "rating": 0,
+      "featured": false,
+      "dateAdded": "2026-12-04T00:00:00.000Z",
+      "domain": "aicharacterswap.org"
+  },
+    {
+      "id": "ai-image-to-video",
+      "name": "AI Image to Video",
+      "description": "Browser tool that turns a product photo into a short clip with a chosen aspect ratio and a described camera move. Offers several video models and charges credits per generation.",
+      "category": "Video & Audio Generation",
+      "url": "https://www.aiimagetovideo.video/",
+      "pricing": "Usage Based",
+      "rating": 0,
+      "featured": false,
+      "dateAdded": "2026-12-04T00:00:00.000Z",
+      "domain": "aiimagetovideo.video"
+  },
+    {
+      "id": "people-remover",
+      "name": "People Remover",
+      "description": "Removes passersby and other people from photos: upload, mark the area, and review the result at the original size. New accounts get 3 welcome credits (one free edit); each edit costs 3 credits.",
+      "category": "Image & Art Generation",
+      "url": "https://www.peopleremover.com/",
+      "pricing": "Freemium",
+      "rating": 0,
+      "featured": false,
+      "dateAdded": "2026-12-04T00:00:00.000Z",
+      "domain": "peopleremover.com"
+  },
+    {
+      "id": "image-to-3d-model",
+      "name": "Image to 3D Model",
+      "description": "Creates a textured 3D mesh from a reference image, with an in-browser viewer and GLB export. New accounts get one starter generation; further generations use credits.",
+      "category": "3D & Animation",
+      "url": "https://imageto3dmodel.io/",
+      "pricing": "Freemium",
+      "rating": 0,
+      "featured": false,
+      "dateAdded": "2026-12-04T00:00:00.000Z",
+      "domain": "imageto3dmodel.io"
   }
 ];
 /**
