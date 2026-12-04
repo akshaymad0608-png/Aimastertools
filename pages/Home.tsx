@@ -26,6 +26,7 @@ import { NewsletterSection } from '../components/home/NewsletterSection';
 import { EarnSection } from '../components/home/EarnSection';
 import { HeroBand } from '../components/home/HeroBand';
 import { TrustNumbers } from '../components/home/TrustNumbers';
+import { ListYourToolBanner } from '../components/home/ListYourToolBanner';
 import { WhyIndex } from '../components/home/WhyIndex';
 import { TrendingToolsSection } from '../components/TrendingToolsSection';
 import { FeaturedCarousel } from '../components/home/FeaturedCarousel';
@@ -301,6 +302,8 @@ const Home: React.FC = () => {
       />
 
       <TrustNumbers />
+
+      <ListYourToolBanner />
 
       {/* ===== Dashboard: category sidebar + tool grid ===== */}
       <section id="search-results" aria-labelledby="directory-heading" className="container-custom py-8 md:py-10">
