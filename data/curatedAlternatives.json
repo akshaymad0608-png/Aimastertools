@@ -393,5 +393,40 @@
         "a": "Dribbble shows designers' finished visual work. Use it for ideas, and read case studies to see the thinking behind a design."
       }
     ]
+  },
+  "airtable": {
+    "title": "Airtable Alternatives: 5 Tools Compared (2026)",
+    "description": "Airtable is a spreadsheet-style database. Compare Coda, Taskade, Rows, Retool and Notion AI to see which fits tables, docs, tasks or internal apps better.",
+    "quickAnswer": "Airtable is a database that looks like a spreadsheet, with fields that can summarise, classify or extract per row. The right alternative depends on what you use it for. If you want tables inside documents, look at Coda. If you want tasks, notes and AI agents in one workspace, try Taskade. If your data lives in spreadsheets and live connectors, Rows fits. If you are really building an internal app over a database, Retool is closer to the job. Notion AI suits teams that already write in Notion.",
+    "alternatives": [
+      { "id": "coda", "bestFor": "Documents that behave like apps", "note": "Tables, buttons and automations live inside a document, so a plan and its data sit on one page. It suits teams that write a lot around their data. Check the current plan page for what the free tier includes." },
+      { "id": "taskade", "bestFor": "Tasks, notes and AI agents in one workspace", "note": "Combines tasks, notes, mind maps and wikis with built-in AI agents and automations. It is a better fit for project work than for relational data with many linked tables." },
+      { "id": "rows", "bestFor": "Spreadsheet work with live data", "note": "A spreadsheet with live data connectors and model-driven columns for summarising or classifying. Choose it when you think in sheets and formulas more than in linked records." },
+      { "id": "retool", "bestFor": "Internal tools over your own database", "note": "Builds internal tools over existing databases and APIs, generating the interface from a description. It is for teams with technical support, and it is an app builder rather than a spreadsheet-style database." },
+      { "id": "notion-ai", "bestFor": "Teams that already work in Notion", "note": "Summarises sheets, generates content and outlines briefs inside Notion. It helps if your notes and tables are already there. It is listed as paid, so check the current pricing." }
+    ],
+    "stayWith": "Stay with Airtable if you already have linked tables, views and automations running and the team is used to them. Moving a relational base to a document or spreadsheet tool means rebuilding links and views, so switch only when a specific limit, such as price or a missing feature, is the problem.",
+    "faqs": [
+      {"q": "Is Airtable free?", "a": "It is listed as freemium. Check the current plan page for what the free tier includes."},
+      {"q": "What is the closest alternative to Airtable?", "a": "For tables inside documents, Coda. For spreadsheet-style work, Rows. Which is closest depends on whether you use Airtable more as a database or as a workspace."},
+      {"q": "Can Retool replace Airtable?", "a": "Only if you are building an internal app on top of a database. Retool does not give you a ready-made spreadsheet-style base to fill in."}
+    ]
+  },
+  "fetcher-ai": {
+    "title": "Fetcher AI Alternatives: 4 Recruiting Tools Compared (2026)",
+    "description": "Fetcher AI scouts candidates and emails them. Compare SeekOut AI, Eightfold AI, Manatal AI and Skillate for sourcing, talent data or screening.",
+    "quickAnswer": "Fetcher AI scouts job candidates and sends personalised follow-up emails. If you mainly need to find hard-to-reach technical talent, SeekOut AI is aimed at that. If you want a wider talent platform for hiring and retention, look at Eightfold AI. If you need an applicant tracking system with profile matching, Manatal AI fits, and Skillate covers resume parsing and screening. None of these is a like-for-like swap, so match the tool to the stage of hiring you are stuck on.",
+    "alternatives": [
+      { "id": "seekout-ai", "bestFor": "Finding passive engineers and niche researchers", "note": "Aimed at technical recruiters who need to find candidates who are not actively applying. It is closest to Fetcher AI on the sourcing side. It is listed as paid, so check current pricing." },
+      { "id": "eightfold-ai", "bestFor": "A wider talent platform", "note": "A talent intelligence platform for hiring and retaining people using AI. It covers more than outreach, so it suits larger teams and is heavier to set up than a scouting tool." },
+      { "id": "manatal-ai", "bestFor": "An applicant tracking system with matching", "note": "ATS software that parses candidate profiles and matches them to open jobs. Choose it when you need to manage a pipeline, not only find people. It is listed as freemium, so check what the free plan includes." },
+      { "id": "skillate", "bestFor": "Resume parsing and screening", "note": "Parses resumes and offers candidate matching and automated screening. It helps when you receive many applications. It does not replace outbound sourcing." }
+    ],
+    "stayWith": "Stay with Fetcher AI if outbound sourcing and automated follow-up emails are what you need and your current results are acceptable. The alternatives above mostly cover other parts of hiring, so switching makes sense only if sourcing is not where you are stuck.",
+    "faqs": [
+      {"q": "Is Fetcher AI free?", "a": "It is listed as paid. Check the current pricing page for plans."},
+      {"q": "What does Fetcher AI do?", "a": "It scouts job candidates and sends personalised follow-up emails."},
+      {"q": "Which alternative is closest to Fetcher AI?", "a": "SeekOut AI, because it also focuses on finding candidates who are not actively applying."}
+    ]
   }
 }
