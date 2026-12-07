@@ -17,6 +17,48 @@ const DIST = 'dist';
 const SITE = 'https://aimastertools.space';
 const YEAR = new Date().getFullYear();
 
+/* ---------------------------------------------- machine-readable structure --
+ * Ahrefs flags three things on this site that the static HTML never said:
+ * editorial pages with no Article markup or dates, a missing dateModified, and
+ * list pages with no ItemList. The blog already carries BlogPosting; these cover
+ * the rest. Dates are real: published is the first commit of the data file
+ * (data/content-published.json) and modified is the same snapshot the sitemap
+ * uses (data/sitemap-lastmod.json), so they move when the content does.
+ */
+const LASTMOD = JSON.parse(readFileSync('data/sitemap-lastmod.json', 'utf8'));
+const PUBLISHED = JSON.parse(readFileSync('data/content-published.json', 'utf8'));
+const articleDates = (section, lastmodKey) => {
+  const published = PUBLISHED[section];
+  const modified = LASTMOD[lastmodKey] || published;
+  return { published, modified: modified < published ? published : modified };
+};
+const routeName = (route) => route.heading || route.title.split(/ [|—] /)[0];
+const articleLd = (route) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${SITE}${route.path}#article`,
+  headline: routeName(route),
+  description: route.description,
+  datePublished: route.article.published,
+  dateModified: route.article.modified,
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${route.path}` },
+  inLanguage: 'en',
+});
+const itemListLd = (route) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: routeName(route),
+  numberOfItems: route.itemList.length,
+  itemListElement: route.itemList.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    url: `${SITE}${it.path}`,
+  })),
+});
+
 const slugify = (value) =>
   value
     .toLowerCase()
@@ -256,6 +298,7 @@ const ALTERNATIVES_ROUTES = TOOLS.map((t) => {
       title: cur.title,
       description: cur.description,
       extraHtml: curatedAlternativesHtml(t, cur),
+      article: articleDates('alternatives', 'data/curatedAlternatives.json'),
     };
   }
   const alts = sameCategory(t).slice(0, 8);
@@ -519,6 +562,7 @@ const COLLECTION_ROUTES = COLLECTIONS.filter((c) => c.slug).map((c) => {
             .map(toolLine)
             .join('')}</ul>`
         : ''),
+    article: articleDates('collections', 'data/collections.ts'),
   };
 });
 
@@ -732,6 +776,7 @@ const FREE_ROUTES = [
     description: clamp(
       `AI tools you can use without paying, across ${FREE_CATS.length} categories — the genuinely free ones listed apart from the ones with a free tier, so you know which is which before signing up.`,
     ),
+    itemList: FREE_CATS.map((c) => ({ name: `Free ${c.name}`, path: `/free/${c.slug}` })),
     extraHtml:
       `<p style="font-size:15px;color:#475569">Some of these cost nothing at all. The rest are freemium — a real free tier with paid plans above it. Most directories blur the two; every page here keeps them apart, with the count for each.</p>` +
       `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${FREE_CATS.map(
@@ -780,6 +825,7 @@ const FREE_ROUTES = [
           : `${c.tools.length} ${label} with a genuinely free tier — ${names} and more, compared so you know the limits before you sign up.`;
       })(),
     ),
+    itemList: c.tools.map((t) => ({ name: t.name, path: `/tool/${t.id}` })),
     extraHtml:
       (c.fullyFree.length
         ? `<h2 style="font-size:20px;margin:28px 0 10px">Free to use (${c.fullyFree.length})</h2>` +
@@ -823,6 +869,7 @@ const routes = [
     keywords: 'AI tool categories, AI categories, AI tools by category, best AI tools categories, AI tools list by type',
     title: `All AI Tool Categories (${YEAR}) — Browse Them All Free`,
     description: 'Browse every AI tool category — chatbots, image generation, coding, video, writing, marketing and more. Find and compare the best tools in each.',
+    itemList: CATEGORIES.map((c) => ({ name: c.name, path: `/category/${slugify(c.name)}` })),
     extraHtml: `<ul style="columns:2;font-size:15px;line-height:1.8;color:#475569;padding-left:18px">${CATEGORIES.map(
       (c) => `<li><a href="/category/${slugify(c.name)}">${esc(c.name)}</a></li>`,
     ).join('')}</ul>`,
@@ -843,6 +890,7 @@ const routes = [
     keywords: 'AI tool collections, curated AI tools, best AI tools for writing, best AI tools for coding, AI tools for business, AI tool bundles',
     title: `Curated AI Tool Collections (${YEAR}) | AI Master Tools`,
     description: 'Hand-picked collections of the best AI tools for specific jobs and workflows — writing, video, design, coding and research, ready to explore.',
+    article: articleDates('collections', 'data/collections.ts'),
     extraHtml: COLLECTIONS.length
       ? `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${COLLECTIONS.map(
           (c) => `<li><a href="/collections/${esc(c.slug)}">${esc(c.title)}</a></li>`,
@@ -880,6 +928,7 @@ const routes = [
     keywords: 'websites to earn online, make money online, earn from home, remote work websites, freelance websites, work from home jobs, online income',
     title: `Earn Online — ${EARN_SITES || 80}+ Websites to Make Money by Category (${YEAR})`,
     description: `A curated directory of ${EARN_SITES || 80}+ real websites to earn online — remote jobs, freelance, work from home, surveys, testing, gig work, e-commerce and more.`,
+    article: articleDates('earn', 'data/earn.ts'),
     extraHtml: EARN_CATS.length
       ? `<p style="font-size:15px;line-height:1.6;color:#64748b">Categories covered:</p><ul style="columns:2;font-size:15px;line-height:1.8;color:#475569;padding-left:18px">${EARN_CATS.map(
           (c) => `<li><a href="/earn/${esc(c.id)}">${esc(c.name)}</a></li>`,
@@ -904,6 +953,7 @@ const routes = [
       extraHtml: `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${c.sites
         .map((s) => `<li><strong>${esc(s.name)}</strong> — ${esc(s.intro)}</li>`)
         .join('')}</ul>`,
+      article: articleDates('earn', 'data/earn.ts'),
     };
   }),
   // Tool pages
@@ -1006,6 +1056,7 @@ const routes = [
       ], `/category/${slugify(c.name)}`),
       keywords: `best ${c.name.toLowerCase()} AI tools, ${c.name.toLowerCase()} AI tools, ${c.name.toLowerCase()} tools, ${c.name} AI, free ${c.name.toLowerCase()} AI tools`,
       description: clamp(`Browse ${n} ${c.name.toLowerCase()} AI tools with pricing and what each one is for. Filter by free, freemium or paid and compare any two side by side.`),
+      itemList: toolsInCat.map((t) => ({ name: t.name, path: `/tool/${t.id}` })),
       extraHtml: toolsInCat.length
         ? `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${toolsInCat
             .map((t) => `<li><a href="/tool/${esc(t.id)}"><strong>${esc(t.name)}</strong></a> — ${esc(clamp(t.description || t.longDescription || '', 100))}</li>`)
@@ -1166,8 +1217,13 @@ for (const route of routes) {
   // Real structured data for the routes that carry it (currently tool pages),
   // baked into the static file rather than left to appear only after React
   // hydrates. See toolJsonLd() above for what it does and does not claim.
-  if (route.jsonLd) {
-    const script = `<script type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`;
+  const ld = [
+    ...(route.jsonLd ? [].concat(route.jsonLd) : []),
+    ...(route.article ? [articleLd(route)] : []),
+    ...(route.itemList && route.itemList.length ? [itemListLd(route)] : []),
+  ];
+  if (ld.length) {
+    const script = `<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>`;
     html = html.replace('</head>', `${script}\n  </head>`);
   }
   if (route.ogImage) {
