@@ -1,0 +1,6 @@
+{
+  "_note": "First-published dates for the editorial sections that carry Article schema. Taken from the first commit that added each data file (GitHub history, not a shallow clone). dateModified comes from data/sitemap-lastmod.json, the same snapshot the sitemap uses.",
+  "alternatives": "2026-10-29",
+  "collections": "2026-07-05",
+  "earn": "2026-08-06"
+}
