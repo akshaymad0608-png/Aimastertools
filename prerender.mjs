@@ -566,8 +566,14 @@ const COLLECTION_ROUTES = COLLECTIONS.filter((c) => c.slug).map((c) => {
   };
 });
 
+// The detail pages are noindex: each is a 1-2 sentence description over a short
+// step list, several share the same title (three are named "AI-Powered Code
+// Review and Deployment"), and none has anything a reader could not get from the
+// /workflows hub. They stay reachable; they are just not offered to search
+// engines until each has real, tested content. Mirrored in generate-sitemap.mjs.
 const WORKFLOW_ROUTES = WORKFLOWS.filter((w) => w.id).map((w) => ({
   path: `/workflows/${w.id}`,
+  noindex: true,
   heading: w.title || w.name || 'AI workflow',
   title: pickTitle([
     `${w.title || w.name || 'AI Workflow'} — Step-by-Step AI Automation Recipe (${YEAR})`,

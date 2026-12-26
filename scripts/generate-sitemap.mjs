@@ -341,12 +341,8 @@ const urls = [
     priority: '0.6',
     from: SRC_BLOG,
   })),
-  ...workflowIds.map((id) => ({
-    loc: `/workflows/${encodeURIComponent(id)}`,
-    changefreq: 'monthly',
-    priority: '0.6',
-    from: SRC_WF,
-  })),
+  // /workflows/wf-* are noindex (see WORKFLOW_ROUTES in prerender.mjs), so they
+  // are not advertised here. workflowIds is still read for the summary line.
   // /compare/<a>-vs-<b> and /alternatives/<tool>-alternatives are left out on
   // purpose. All ~940 of them are assembled from the same one-line tool records,
   // and AdSense rejected the site for "low-value content". They stay reachable
