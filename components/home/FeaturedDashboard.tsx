@@ -5,7 +5,7 @@ import { Tool } from '../../types';
 import ToolCard from '../ToolCard';
 import ToolLogo from '../ToolLogo';
 import { MOCK_TOOLS } from '../../data/tools';
-import { pairSlug } from '../../utils/pairs';
+import { comparePath } from '../../utils/pairs';
 
 interface FeaturedDashboardProps {
   trendingToolsCurated: Tool[];
@@ -94,7 +94,7 @@ export const FeaturedDashboard: React.FC<FeaturedDashboardProps> = ({
             {comparisonPairs.map(([a, b]) => (
               <li key={`${a.id}-${b.id}`}>
                 <Link
-                  to={`/compare/${pairSlug(a, b)}`}
+                  to={comparePath(a, b)}
                   className="group flex items-center justify-between gap-4 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 transition-colors hover:border-[var(--color-primary)]"
                 >
                   <span className="flex min-w-0 items-center gap-3.5">

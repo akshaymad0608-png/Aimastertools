@@ -17,7 +17,7 @@
       {
         "id": "coursera",
         "bestFor": "Structured courses and certificates",
-        "note": "Courses, Specializations, Professional Certificates and some degrees from universities and companies. Many courses can be audited for free, while graded work and certificates generally need payment. Certificate value varies by employer and finishing depends on your own discipline."
+        "note": "Courses, Specializations, Professional Certificates and some degrees from universities and companies. Most courses now let you preview the first module free, while full access, graded work and certificates generally need payment. Certificate value varies by employer and finishing depends on your own discipline."
       },
       {
         "id": "openstax",
@@ -63,7 +63,7 @@
       {
         "id": "coursera",
         "bestFor": "Professional certificates and degrees",
-        "note": "Hosts courses, Specializations, Professional Certificates and some full degrees. Lessons are mostly short videos with quizzes and graded assignments. Many courses can be audited free; graded work and certificates generally need a paid course, subscription or financial aid."
+        "note": "Hosts courses, Specializations, Professional Certificates and some full degrees. Lessons are mostly short videos with quizzes and graded assignments. Most courses now preview the first module free; full access, graded work and certificates generally need payment or financial aid."
       },
       {
         "id": "futurelearn",
@@ -852,7 +852,7 @@
       {
         "id": "coursera",
         "bestFor": "Courses and certificates from universities and companies",
-        "note": "Hosts courses, Professional Certificates and some degrees. Many courses can be audited for free, while graded work and certificates generally need payment or financial aid."
+        "note": "Hosts courses, Professional Certificates and some degrees. Most courses now let you preview the first module free, while full access, graded work and certificates generally need payment or financial aid."
       },
       {
         "id": "edx",
@@ -1452,6 +1452,711 @@
       {
         "q": "Is there a free Perplexity alternative?",
         "a": "ChatGPT, Gemini, You.com and Phind all have free options with limits."
+      }
+    ]
+  },
+  "duolingo-max": {
+    "published": "2026-12-31",
+    "title": "Duolingo Max Alternatives: 6 Ways to Practise Speaking",
+    "description": "Duolingo Max is mostly paid AI conversation. Compare Talkpal, Speak, Busuu, Babbel, ChatGPT and Gemini for speaking practice, and see when Max is worth it.",
+    "quickAnswer": "What you pay for in Duolingo Max is conversation: Video Call with Lily and Roleplay. Explain My Answer, which used to be a Max feature, became free for Duolingo learners on 1 January 2026, so check whether you still need Max at all. If you want free speaking practice, start with Talkpal's daily free minutes or the voice mode in ChatGPT or Gemini. If you want a course built around talking, look at Speak. If you want structured lessons with grammar, Busuu and Babbel are closer.",
+    "alternatives": [
+      {
+        "name": "Talkpal",
+        "url": "https://talkpal.ai",
+        "pricing": "Freemium",
+        "bestFor": "Free daily AI conversation",
+        "note": "An AI tutor you chat or talk with. Reviews describe a free tier capped at about 10 minutes a day, which is enough to find out whether talking to an AI helps you. It has less of a course path than Duolingo, so bring your own topics."
+      },
+      {
+        "name": "Speak",
+        "url": "https://www.speak.com",
+        "pricing": "Paid",
+        "bestFor": "A course built around speaking aloud",
+        "note": "Lessons get you saying full sentences from the start and the AI responds to what you said. There is a free trial, and the price is shown in the app rather than on the site, so check it before the trial ends. It covers fewer languages than Duolingo."
+      },
+      {
+        "name": "Busuu",
+        "url": "https://www.busuu.com",
+        "pricing": "Freemium",
+        "bestFor": "Structured lessons plus feedback from people",
+        "note": "Courses follow a clear level structure, and native speakers in the community can correct your exercises. The free plan does not include the AI conversation features, so treat it as a lesson app first."
+      },
+      {
+        "name": "Babbel",
+        "url": "https://www.babbel.com",
+        "pricing": "Paid",
+        "bestFor": "Grammar explained in plain words",
+        "note": "Short lessons written by language teachers, with more explanation of why a sentence works than Duolingo gives. It suits adults who want rules as well as repetition. It is a subscription, not a free app."
+      },
+      {
+        "id": "chatgpt",
+        "bestFor": "Open-ended voice practice in almost any language",
+        "note": "Ask it to play a waiter, an interviewer or a landlord, to speak slowly, and to correct you at the end. There is no course, no streak and no level check, and it can miss mistakes, so it works best next to a structured app."
+      },
+      {
+        "id": "gemini",
+        "bestFor": "Free practice if you already use Google",
+        "note": "Works the same way as ChatGPT for roleplay: set the scene, the level and how you want to be corrected. It is a general assistant, so you have to plan what to practise."
+      }
+    ],
+    "stayWith": "Stay with Duolingo Max if the streak and the characters are what keep you practising, your language is one Max supports, and you use Video Call or Roleplay several times a week. If you mostly do the normal lessons, the free plan or Super covers that, and Duolingo has said it is starting to bring Video Call to Super as well.",
+    "faqs": [
+      {
+        "q": "Is Explain My Answer still a Duolingo Max feature?",
+        "a": "No. Duolingo made it free for learners from 1 January 2026, in most of its popular courses."
+      },
+      {
+        "q": "What is the best free alternative to Duolingo Max?",
+        "a": "For speaking practice, Talkpal's free daily minutes or voice mode in ChatGPT or Gemini. None of them gives you Duolingo's lesson path, so many people keep the free Duolingo plan alongside."
+      },
+      {
+        "q": "Is Duolingo Max available for every language?",
+        "a": "No. The AI features only cover some courses and the list changes, so open your own course in the app and check before you upgrade."
+      },
+      {
+        "q": "What is the difference between Super and Max?",
+        "a": "Super removes ads and lifts the limits on normal lessons. Max includes Super and adds the AI conversation features."
+      }
+    ]
+  },
+  "coursera": {
+    "published": "2026-12-31",
+    "title": "Coursera Alternatives: 6 Platforms Compared for 2026",
+    "description": "Coursera now previews only the first module free on most courses. Compare edX, FutureLearn, NPTEL, Alison, Khan Academy and MIT OpenCourseWare.",
+    "quickAnswer": "The usual reason to leave Coursera is cost. Coursera has replaced its old free audit with a preview of the first module on nearly every course, so finishing a course for free is harder than it used to be. For free university material, use MIT OpenCourseWare. For free courses with an optional paid exam, NPTEL is strong if you are in India. For a similar catalogue, compare edX and FutureLearn. Udemy is no longer a separate rival: the two companies completed their merger in May 2026, although the sites still run separately.",
+    "alternatives": [
+      {
+        "id": "edx",
+        "bestFor": "The closest like-for-like catalogue",
+        "note": "University and company courses, with certificates as a paid option. What you can open without paying differs by course, so check the enrolment page for the exact course you want."
+      },
+      {
+        "id": "mit-opencourseware",
+        "bestFor": "Free university material with no paywall",
+        "note": "Lecture notes, problem sets, exams and many full lecture videos from MIT, with no account needed. There is no teacher, grading or certificate, so it suits people who study well alone."
+      },
+      {
+        "id": "nptel",
+        "bestFor": "Free learning with an optional paid exam",
+        "note": "Courses from Indian technical institutions, mostly engineering and science. Watching is free, and a certificate normally means registering for a supervised exam. Dates are fixed by term, so plan ahead."
+      },
+      {
+        "id": "futurelearn",
+        "bestFor": "Short courses with discussion",
+        "note": "Week-by-week courses from universities and organisations, built around comments and discussion. Free access is usually time-limited, with longer access and certificates in paid options."
+      },
+      {
+        "id": "alison",
+        "bestFor": "Free practical and workplace courses",
+        "note": "Free courses on business, IT, health and trades. It is supported by ads and charges for the certificate itself. Certificates carry less weight than a university or vendor credential."
+      },
+      {
+        "id": "khan-academy",
+        "bestFor": "Fixing the basics first",
+        "note": "Free lessons and practice in maths, science, economics and computing, up to early college level. If a Coursera data course feels too hard, the missing statistics is often here."
+      }
+    ],
+    "stayWith": "Stay with Coursera if you want a named Professional Certificate, a guided multi-course path or a degree, or if your employer or university already pays for access. Before paying yourself, look at the financial aid option on the course page.",
+    "faqs": [
+      {
+        "q": "Can you still audit Coursera courses for free?",
+        "a": "Mostly not in the old way. Coursera has announced that a free preview of the first module replaces the audit experience on nearly every course. Graded work and certificates need payment or financial aid."
+      },
+      {
+        "q": "Did Coursera buy Udemy?",
+        "a": "The two companies completed an all-stock merger on 11 May 2026. They still operate as separate sites, so accounts and purchases are separate."
+      },
+      {
+        "q": "Which Coursera alternative is completely free?",
+        "a": "MIT OpenCourseWare and Khan Academy are free from start to finish. NPTEL is free to learn from, with a fee only if you take the certification exam."
+      },
+      {
+        "q": "Which alternative gives a recognised certificate?",
+        "a": "edX for university and company certificates, and NPTEL for an exam-based certificate in India. How much any of them counts depends on the employer."
+      }
+    ]
+  },
+  "datacamp": {
+    "published": "2026-12-31",
+    "title": "DataCamp Alternatives: 6 Ways to Learn Data Skills",
+    "description": "DataCamp's free plan stops after the first chapter of each course. Compare Kaggle Learn, Codecademy, freeCodeCamp, Coursera, SQLBolt and Hugging Face.",
+    "quickAnswer": "DataCamp teaches Python, R and SQL in short browser exercises, but the free plan generally covers only the first chapter of each course. If you want the same bite-sized format without paying, Kaggle Learn is the nearest free option. If you want a certificate employers may recognise, look at Coursera. If you want a wider coding path, Codecademy or freeCodeCamp fit better. For SQL only, SQLBolt takes an afternoon and costs nothing.",
+    "alternatives": [
+      {
+        "id": "kaggle",
+        "bestFor": "Free short lessons on real data",
+        "note": "Micro-courses on Python, pandas, SQL and machine learning, with exercises that run in Kaggle's own notebooks. Lessons are brief and assume you will keep practising on public datasets, which are on the same site."
+      },
+      {
+        "id": "codecademy",
+        "bestFor": "Interactive lessons beyond data",
+        "note": "The same type-in-the-browser format, covering web development and general programming as well as data. The free plan covers basics, while projects and career paths are mostly paid."
+      },
+      {
+        "id": "freecodecamp",
+        "bestFor": "A free certificate through projects",
+        "note": "Free and nonprofit. Its Python and data certifications ask you to build projects, which leaves you with something to show. There is less hand-holding than on DataCamp."
+      },
+      {
+        "id": "coursera",
+        "bestFor": "Longer courses with a named certificate",
+        "note": "Data certificates from companies and universities, with video teaching and graded assignments. It takes weeks rather than hours, and most courses are free only for the first module."
+      },
+      {
+        "id": "sqlbolt",
+        "bestFor": "SQL basics in one sitting",
+        "note": "A short set of free interactive lessons on queries and joins, with no sign-up. It stops at the fundamentals, so follow it with harder practice."
+      },
+      {
+        "id": "hugging-face-course",
+        "bestFor": "Learning modern language models",
+        "note": "A free course on transformers and natural language processing. It assumes you already know Python, so it is a next step after DataCamp rather than a replacement for the beginner courses."
+      }
+    ],
+    "stayWith": "Stay with DataCamp if short daily exercises are what keep you going, you want R as well as Python, or you need a planned track from beginner to job-ready. It runs free access weeks from time to time, which is a sensible way to test a full course before subscribing.",
+    "faqs": [
+      {
+        "q": "Is DataCamp free?",
+        "a": "Partly. The Basic plan generally opens the first chapter of each course. Full courses, tracks and certificates need a paid plan."
+      },
+      {
+        "q": "What is the best free alternative to DataCamp?",
+        "a": "Kaggle Learn for short data lessons, and freeCodeCamp if you want projects and a certificate."
+      },
+      {
+        "q": "Is Kaggle Learn enough to get a job?",
+        "a": "No single course is. Kaggle Learn covers the basics quickly. What helps more is finishing a few of your own projects on real data and being able to explain them."
+      },
+      {
+        "q": "Which is better for SQL, DataCamp or SQLBolt?",
+        "a": "SQLBolt is quicker and free for the basics. DataCamp goes further, into analysis and database topics, if you are paying anyway."
+      }
+    ]
+  },
+  "windmill": {
+    "published": "2026-12-31",
+    "title": "Windmill Alternatives: 6 Workflow Tools Compared (2026)",
+    "description": "Windmill turns scripts into workflows and internal apps. Compare n8n, Activepieces, Pipedream, Trigger.dev, Temporal and Retool by licence and team fit.",
+    "quickAnswer": "Windmill is for developers who already write scripts and want schedules, workflows and simple internal apps around them. Look elsewhere for two main reasons. If the people building automations do not code, n8n or Activepieces give them a visual builder. If you are embedding workflows in a product, licence matters: Windmill is AGPLv3, while Activepieces and Temporal use the permissive MIT licence for their core. For background jobs inside a TypeScript app, Trigger.dev is a closer fit. For internal tools with little workflow logic, try Retool.",
+    "alternatives": [
+      {
+        "id": "n8n",
+        "bestFor": "Visual building with code when needed",
+        "note": "A node-based canvas with a large library of ready integrations and code steps. You can self-host it. Its Sustainable Use License allows internal use but restricts reselling it as a hosted service, so it is source-available rather than open source in the strict sense."
+      },
+      {
+        "id": "activepieces",
+        "bestFor": "Non-technical teams who want to self-host",
+        "note": "A simpler step-by-step builder with an MIT-licensed core. It is easier to hand to an operations team than Windmill, and has fewer tools for complex code."
+      },
+      {
+        "id": "pipedream",
+        "bestFor": "Connecting APIs without running servers",
+        "note": "Hosted workflows where each step can be a ready action or a few lines of code. You give up self-hosting in exchange for not maintaining anything."
+      },
+      {
+        "id": "trigger-dev",
+        "bestFor": "Background jobs in a TypeScript codebase",
+        "note": "Long-running jobs and AI workflows live in your repository and deploy with your app, with retries handled for you. It has no drag-and-drop builder for non-developers."
+      },
+      {
+        "name": "Temporal",
+        "url": "https://temporal.io",
+        "pricing": "Open Source",
+        "bestFor": "Long processes that must not fail halfway",
+        "note": "Workflows are ordinary code whose progress survives crashes and restarts. It is MIT-licensed and well suited to payments, orders and similar processes. Running it yourself is real work, which is why many teams use Temporal Cloud."
+      },
+      {
+        "id": "retool",
+        "bestFor": "Internal apps over an existing database",
+        "note": "If you mainly use Windmill for its app builder, Retool goes further on interfaces, tables and forms. It is a commercial product with a free tier, not an open-source one."
+      }
+    ],
+    "stayWith": "Stay with Windmill if your team writes Python, TypeScript, Go, Bash or SQL, wants scripts, schedules and small apps in one self-hosted place, and uses it internally. The AGPL is rarely an issue for internal use. If you plan to build it into something you sell, read the licence first or ask about a commercial one.",
+    "faqs": [
+      {
+        "q": "Is Windmill open source?",
+        "a": "Yes. The core is AGPLv3, with separate enterprise features. The AGPL matters mostly if you offer a modified version, or a product built on it, to outside users over a network."
+      },
+      {
+        "q": "Windmill or n8n: which should I pick?",
+        "a": "Pick Windmill if developers will maintain the automations as code. Pick n8n if a mixed team needs a visual canvas and many ready integrations."
+      },
+      {
+        "q": "What is the easiest Windmill alternative to self-host?",
+        "a": "Activepieces and n8n both run from Docker and are usable by people who do not code. Temporal takes considerably more effort to operate."
+      },
+      {
+        "q": "Can Windmill replace Airflow?",
+        "a": "For scheduled scripts and moderate data jobs, often yes. Teams with many existing Python DAGs and data connectors usually find it cheaper to stay on Airflow."
+      }
+    ]
+  },
+  "kiro": {
+    "published": "2026-12-31",
+    "title": "Kiro Alternatives: 6 AI Coding Tools Compared (2026)",
+    "description": "Kiro is the AWS IDE that plans in specs before coding. Compare Cursor, Claude Code, Windsurf, GitHub Copilot, Cline and OpenAI Codex as replacements.",
+    "quickAnswer": "Kiro's difference is the order of work: it writes requirements, a design and a task list, then codes from them. Its free plan has 50 credits a month and paid plans start at $20, so people usually look around when credits run out or when the planning feels heavy for small edits. Cursor and Windsurf are the closest editors. Claude Code and OpenAI Codex suit people who work in the terminal. Cline is the option if you want to bring your own model key. Copilot is the simplest add-on if you do not want to change editor.",
+    "alternatives": [
+      {
+        "id": "cursor",
+        "bestFor": "Fast edits in a familiar editor",
+        "note": "A VS Code-style editor with strong autocomplete, chat and agent modes. It moves faster than Kiro on small changes, but you have to write your own plan for bigger ones."
+      },
+      {
+        "id": "claude-code",
+        "bestFor": "Agent work from the terminal",
+        "note": "Reads a repository, plans, edits files and runs commands from the command line. It has a plan mode, so you can review the approach before any code changes, which is the nearest habit to Kiro's specs."
+      },
+      {
+        "id": "windsurf",
+        "bestFor": "An agentic editor with a free plan",
+        "note": "An editor whose agent handles changes across several files, with a free plan that has limits. Try it if you like Kiro's all-in-one editor and not its spec documents."
+      },
+      {
+        "id": "github-copilot",
+        "bestFor": "Keeping the editor you have",
+        "note": "Works inside VS Code, JetBrains and other editors, and ties into GitHub issues and pull requests. It is the least disruptive switch for a team already on GitHub."
+      },
+      {
+        "id": "cline",
+        "bestFor": "Choosing your own model and paying per use",
+        "note": "An open-source agent extension for VS Code that shows its plan and asks before acting. You connect your own API key, so cost follows use rather than a credit plan."
+      },
+      {
+        "id": "openai-codex",
+        "bestFor": "People already paying for ChatGPT",
+        "note": "OpenAI's coding agent, for handing over a defined task and reviewing the result. How much you can use depends on your OpenAI plan."
+      }
+    ],
+    "stayWith": "Stay with Kiro if you work mostly on AWS, if written specs help your team review work before it is built, or if you are moving from Amazon Q Developer. AWS stopped taking new Q Developer sign-ups in May 2026 and is steering people to Kiro.",
+    "faqs": [
+      {
+        "q": "Is Kiro free?",
+        "a": "There is a permanent free plan with 50 credits a month. Paid plans start at $20 a month, and extra credits can only be bought on a paid plan. Check kiro.dev/pricing for current figures."
+      },
+      {
+        "q": "What is the closest alternative to Kiro?",
+        "a": "Cursor or Windsurf if you want a full AI editor. Claude Code with plan mode if what you like is agreeing on a plan before coding."
+      },
+      {
+        "q": "Is Kiro the same as Amazon Q Developer?",
+        "a": "No, but it is where AWS is sending those users. New Q Developer subscriptions closed in May 2026, while existing ones continue."
+      },
+      {
+        "q": "Can I get spec-driven development in other tools?",
+        "a": "Yes, by habit. Ask the agent for requirements, a design and a task list in a markdown file, review it, then have it work through the list. Kiro builds that sequence into the product."
+      }
+    ]
+  },
+  "google-vids": {
+    "published": "2026-12-31",
+    "title": "Google Vids Alternatives: 5 Video Makers Compared (2026)",
+    "description": "Google Vids now gives personal accounts free AI clips each month. Compare CapCut, Descript, Synthesia, HeyGen and Canva for social, training and avatar video.",
+    "quickAnswer": "Google Vids is a slide-style video maker that works with Docs, Slides and Drive, and since spring 2026 anyone with a Google account can make a small number of AI clips free each month (Google says 10). It is good for simple work videos and less good for fast social edits or polished presenters. For social video, use CapCut. For talking-head recordings and podcasts, use Descript. For training videos with a presenter, compare Synthesia and HeyGen. For branded templates, use Canva.",
+    "alternatives": [
+      {
+        "id": "capcut",
+        "bestFor": "Short social video",
+        "note": "Captions, effects and templates made for vertical video, on phone and desktop. It gives you far more editing control than Vids. Some AI features and exports are paid."
+      },
+      {
+        "id": "descript",
+        "bestFor": "Editing speech like a document",
+        "note": "Transcribes your recording, and you cut the video by deleting words. It is the better choice when a real person is talking. The free plan has limits on transcription and exports."
+      },
+      {
+        "id": "synthesia",
+        "bestFor": "Company training in many languages",
+        "note": "Presenter-led videos from a script, with the review and brand controls larger teams ask for. It is a paid product aimed at organisations."
+      },
+      {
+        "id": "heygen",
+        "bestFor": "Avatars and translated video",
+        "note": "Makes a presenter from a script or your own likeness and can dub video into other languages. There is a free tier to test with. Only use a person's likeness with their permission."
+      },
+      {
+        "name": "Canva",
+        "url": "https://www.canva.com",
+        "pricing": "Freemium",
+        "bestFor": "Branded templates without video skills",
+        "note": "If your slides and posts already live in Canva, making the video there keeps fonts and colours consistent. Timeline editing is basic compared with CapCut."
+      }
+    ],
+    "stayWith": "Stay with Google Vids if your scripts and slides are already in Google Workspace, several people need to edit together, and the result is an update, a walkthrough or a short explainer. Avatars are free in some regions only and limits differ by plan, so check what your account shows.",
+    "faqs": [
+      {
+        "q": "Is Google Vids free?",
+        "a": "Yes, for basic use with a Google account. Google announced free AI video generation for personal accounts in 2026, limited to 10 generations a month. Higher limits need a Google AI or Workspace plan."
+      },
+      {
+        "q": "What is the best free alternative to Google Vids?",
+        "a": "CapCut for editing footage you already have. Canva if you want templates."
+      },
+      {
+        "q": "Which alternative is best for training videos?",
+        "a": "Synthesia for companies that need many languages and approvals. HeyGen if you want to try avatars on a free tier first."
+      },
+      {
+        "q": "Do I need Google Workspace to use Vids?",
+        "a": "No. A personal Google account works, with lower limits than paid plans."
+      }
+    ]
+  },
+  "google-colab": {
+    "published": "2026-12-31",
+    "title": "Google Colab Alternatives: 6 Notebook Options (2026)",
+    "description": "Colab's free GPUs are never guaranteed and sessions end. Compare Kaggle, Deepnote, Lightning AI, Modal, Replit and local Jupyter, with the limits of each.",
+    "quickAnswer": "People leave Colab when a session disconnects, a GPU is not available, or they need to work with others. For free GPU time, Kaggle notebooks are the first place to try. For a team working in one notebook, use Deepnote. For work that must survive a closed browser tab, Lightning AI gives you a persistent workspace. For running a script on a GPU from your own machine, look at Modal. And if you do not need a GPU, Jupyter on your own computer has no limits at all.",
+    "alternatives": [
+      {
+        "name": "Kaggle Notebooks",
+        "url": "https://www.kaggle.com/code",
+        "pricing": "Free",
+        "bestFor": "Free weekly GPU time",
+        "note": "Free notebooks with a weekly GPU allowance shown in your account settings, commonly reported as around 30 hours. The amount varies with demand. Public datasets attach in a click, and you need to verify your account to use a GPU."
+      },
+      {
+        "id": "deepnote",
+        "bestFor": "Several people in one notebook",
+        "note": "Live collaboration, comments, database connections and scheduled runs. It suits analysis and reporting more than training models, because GPUs are not the focus of the free plan."
+      },
+      {
+        "name": "Lightning AI",
+        "url": "https://lightning.ai",
+        "pricing": "Freemium",
+        "bestFor": "A workspace that keeps your files",
+        "note": "Studios keep your environment and files between sessions, and you can switch the same work from CPU to GPU. The free tier runs on monthly credits and restarts sessions, so check the current allowance."
+      },
+      {
+        "name": "Modal",
+        "url": "https://modal.com",
+        "pricing": "Usage Based",
+        "bestFor": "Running Python functions on a GPU",
+        "note": "You decorate a function and it runs in the cloud, billed for the time used. It is not a notebook service first, so it suits people turning an experiment into a job or an API."
+      },
+      {
+        "id": "replit-ai",
+        "bestFor": "Small apps rather than notebooks",
+        "note": "A browser workspace for building and hosting a small app with AI help. Choose it when the notebook was only a step towards something people will use."
+      },
+      {
+        "name": "Jupyter on your computer",
+        "url": "https://jupyter.org",
+        "pricing": "Open Source",
+        "bestFor": "Private data and no session limits",
+        "note": "Free, offline and yours. You set up Python yourself and are limited by your own hardware, but nothing disconnects and no data leaves the machine."
+      }
+    ],
+    "stayWith": "Stay with Colab if you share notebooks through Google Drive, follow tutorials that open in Colab, or only need a GPU now and then. Paying helps with priority and longer sessions, but it buys compute units and not a reserved GPU.",
+    "faqs": [
+      {
+        "q": "What is the best free alternative to Google Colab?",
+        "a": "Kaggle notebooks, because the weekly GPU allowance is visible in your settings and separate from Colab's. Many people use both."
+      },
+      {
+        "q": "Why does Colab keep disconnecting?",
+        "a": "Free sessions have a maximum length and an idle timeout, and Google changes limits with demand. Save checkpoints to Drive so that you can resume."
+      },
+      {
+        "q": "Is SageMaker Studio Lab still an option?",
+        "a": "Reports conflict on whether it accepts new sign-ups, so we left it off the list. Check its own site before you plan around it."
+      },
+      {
+        "q": "Can I run Colab notebooks elsewhere?",
+        "a": "Yes. Download the .ipynb file and open it in Kaggle, Deepnote or Jupyter. Replace the lines that mount Google Drive and reinstall any packages."
+      }
+    ]
+  },
+  "merlin": {
+    "published": "2026-12-31",
+    "title": "Merlin AI Alternatives: 5 Browser Assistants Compared",
+    "description": "Merlin adds AI chat and summaries to your browser. Compare Sider, Monica, HARPA AI, MaxAI and Perplexity on what each does better, and check permissions.",
+    "quickAnswer": "Merlin puts several AI models, page summaries and writing help in a browser sidebar. Sider and Monica do nearly the same job, so the choice comes down to which free limit and layout suits you. HARPA AI is different: it automates steps on web pages. MaxAI is best at rewriting text you select. If you mainly summarise and research, Perplexity gives you cited sources instead of a sidebar. Free limits change often and review sites disagree about them, so check each pricing page and test for a day before paying.",
+    "alternatives": [
+      {
+        "id": "sider-ai",
+        "bestFor": "The closest sidebar replacement",
+        "note": "Chat, page and PDF reading, and translation in a side panel, with a choice of models. Heavier models use up credits faster, so check how quickly your normal day would drain a plan."
+      },
+      {
+        "id": "monica",
+        "bestFor": "An all-in-one toolkit",
+        "note": "Chat, writing, search and image tools in one extension and app. It has more features than Merlin, which also means more clutter if you only want summaries."
+      },
+      {
+        "id": "harpa-ai",
+        "bestFor": "Automating things on web pages",
+        "note": "Runs saved commands on a page: extract data, watch a price, fill in repeated steps. It takes some setting up and is more than you need for simple chat."
+      },
+      {
+        "id": "maxai",
+        "bestFor": "Rewriting text where you type",
+        "note": "Select text on any page to rewrite, translate or explain it. It is lighter than Merlin and good for email and documents."
+      },
+      {
+        "id": "perplexity-assistant",
+        "bestFor": "Research with sources",
+        "note": "Answers questions with links you can open and check. It is a better habit than a summary button when accuracy matters."
+      }
+    ],
+    "stayWith": "Stay with Merlin if you use its video and page summaries daily, the free allowance is enough, or you already pay and like switching models in one place. If you pay for ChatGPT, Claude or Gemini separately, compare that cost first, because one direct subscription may cover the same work.",
+    "faqs": [
+      {
+        "q": "Is Merlin AI free?",
+        "a": "There is a free tier with a daily limit, and paid plans have fair-use limits as well. The numbers have changed several times, so check Merlin's pricing page."
+      },
+      {
+        "q": "Which is better, Merlin or Sider?",
+        "a": "They overlap heavily. Try both for a day on the sites you really use and keep the one whose limit you do not hit. Do not run both at once, since they add buttons to the same pages."
+      },
+      {
+        "q": "Are AI browser extensions safe?",
+        "a": "They can read the pages you open, so treat that as a real permission. Turn the extension off on banking, health and work systems, and read what it says about storing your data."
+      },
+      {
+        "q": "Can I do this without an extension?",
+        "a": "Yes. Paste the text or link into ChatGPT, Claude or Gemini. It is slower, but nothing needs access to every page."
+      }
+    ]
+  },
+  "material-design": {
+    "published": "2026-12-31",
+    "title": "Material Design Alternatives: 6 Design Systems Compared",
+    "description": "Not every product should look like Google. Compare Fluent 2, Carbon, Ant Design, Apple's guidelines, shadcn/ui and Atlassian's system by platform and use.",
+    "quickAnswer": "Material Design is Google's system, so it is the natural choice for Android and a risky one if you want your product to look like itself. For iPhone and Mac apps, follow Apple's Human Interface Guidelines. For Windows and Microsoft 365 add-ins, use Fluent 2. For data-heavy business software on the web, Ant Design and Carbon have the deepest tables and forms. If you want to own the look completely, start from shadcn/ui, which gives you component code to edit.",
+    "alternatives": [
+      {
+        "name": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/",
+        "pricing": "Free",
+        "bestFor": "iPhone, iPad and Mac apps",
+        "note": "Guidance on how Apple platforms behave, along with official design templates. It is not a web component library, and copying the look on Android or the web feels out of place."
+      },
+      {
+        "name": "Fluent 2",
+        "url": "https://fluent2.microsoft.design",
+        "pricing": "Free",
+        "bestFor": "Windows and Microsoft 365 products",
+        "note": "Microsoft's system, with open-source components for React and other platforms plus Figma kits. Use it when your tool sits next to Teams, Outlook or Office."
+      },
+      {
+        "name": "Carbon",
+        "url": "https://carbondesignsystem.com",
+        "pricing": "Open Source",
+        "bestFor": "Serious, data-heavy interfaces",
+        "note": "IBM's open-source system, with thorough accessibility guidance and charts. The style is plain and corporate, which is right for dashboards and wrong for a playful consumer app."
+      },
+      {
+        "name": "Ant Design",
+        "url": "https://ant.design",
+        "pricing": "Open Source",
+        "bestFor": "Admin panels in React",
+        "note": "A very large MIT-licensed React set, strong on tables, forms and date pickers. It is quick to build with, but the default look is easy to recognise."
+      },
+      {
+        "name": "shadcn/ui",
+        "url": "https://ui.shadcn.com",
+        "pricing": "Open Source",
+        "bestFor": "A look of your own",
+        "note": "You copy accessible React components into your project and change them freely. There is no package to fight with, but updates and consistency become your job."
+      },
+      {
+        "name": "Atlassian Design System",
+        "url": "https://atlassian.design",
+        "pricing": "Free",
+        "bestFor": "Learning how a mature system is documented",
+        "note": "Good for its writing and content guidance as well as components. Check the licence before you use the packages, because the system is meant mainly for apps in Atlassian's products."
+      }
+    ],
+    "stayWith": "Stay with Material Design if you are building for Android, want one system with components for Android, Flutter and the web, or have no designer and need sensible defaults. Material 3 lets you generate a colour scheme from your own brand colour, so you can move away from the stock look without leaving it.",
+    "faqs": [
+      {
+        "q": "Is Material Design free to use?",
+        "a": "Yes. Google publishes the guidelines, components and icons for anyone to use. Check the licence on each library you install."
+      },
+      {
+        "q": "What is the best Material Design alternative for React?",
+        "a": "Ant Design for admin screens with a lot of data. shadcn/ui if you want full control over the look."
+      },
+      {
+        "q": "Is Material UI the same as Material Design?",
+        "a": "No. Material Design is Google's design system. Material UI is a separate React library that implements it."
+      },
+      {
+        "q": "Can I mix two design systems?",
+        "a": "It is possible and usually a mistake. Users notice when buttons and forms behave differently from screen to screen. Pick one base and customise it."
+      }
+    ]
+  },
+  "sqlbolt": {
+    "published": "2026-12-31",
+    "title": "SQLBolt Alternatives: 6 Sites to Practise SQL (2026)",
+    "description": "SQLBolt teaches the basics, then stops. Compare SQLZoo, PostgreSQL Exercises, Kaggle Learn, LeetCode, HackerRank and DataCamp for your next SQL practice.",
+    "quickAnswer": "SQLBolt is a short, free introduction to queries and joins, and most people finish it in a day or two. What you need next depends on your goal. For more practice at the same level, use SQLZoo. For joins, subqueries and window functions on a realistic database, use PostgreSQL Exercises. For analysis on large real datasets, take Kaggle's SQL courses. For interviews, move to LeetCode or HackerRank.",
+    "alternatives": [
+      {
+        "name": "SQLZoo",
+        "url": "https://sqlzoo.net",
+        "pricing": "Free",
+        "bestFor": "More practice at beginner level",
+        "note": "A long-running free site with graded exercises you run in the browser. The design is dated, but there is a lot more practice than on SQLBolt."
+      },
+      {
+        "name": "PostgreSQL Exercises",
+        "url": "https://pgexercises.com",
+        "pricing": "Free",
+        "bestFor": "Joins, subqueries and window functions",
+        "note": "Questions are built around one small club-booking database, with an explanation for each answer. This is the best next step if you will use PostgreSQL at work."
+      },
+      {
+        "id": "kaggle",
+        "bestFor": "SQL on real datasets",
+        "note": "Two free short courses that use BigQuery on public data, so you learn to filter before scanning a huge table. You write queries from Python notebooks, which may be new to you."
+      },
+      {
+        "id": "leetcode",
+        "bestFor": "Interview questions",
+        "note": "Database problems of the type asked in interviews, sorted by difficulty. Some questions need a paid plan. It tests you and does not teach, so finish the basics first."
+      },
+      {
+        "id": "hackerrank",
+        "bestFor": "Short graded challenges",
+        "note": "Free SQL problems in rising difficulty with instant checking. Some employers use the same platform for tests, so the format is worth knowing."
+      },
+      {
+        "id": "datacamp",
+        "bestFor": "A guided path beyond the basics",
+        "note": "Interactive SQL courses that continue into analysis and databases. Only the first chapter of each course is generally free."
+      }
+    ],
+    "stayWith": "Stay with SQLBolt if you have never written a query, or you need a quick refresher before an interview or a new job. Nothing here gets you to a first working SELECT faster. Move on once you can write a join without looking it up.",
+    "faqs": [
+      {
+        "q": "What should I do after SQLBolt?",
+        "a": "SQLZoo or PostgreSQL Exercises for a week or two, then a small project with your own data. Add LeetCode or HackerRank if you have interviews coming."
+      },
+      {
+        "q": "Is SQLBolt enough to get a job?",
+        "a": "No. It covers fundamentals. Analyst roles usually expect grouping, subqueries, window functions and the ability to explain a result."
+      },
+      {
+        "q": "Which SQL dialect should I learn?",
+        "a": "Start with standard SQL. PostgreSQL is a good default because its syntax is close to the standard and it is free to install."
+      },
+      {
+        "q": "Are these sites free?",
+        "a": "SQLZoo, PostgreSQL Exercises and Kaggle's courses are free. LeetCode and DataCamp keep part of their content for paying users."
+      }
+    ]
+  },
+  "frontend-mentor": {
+    "published": "2026-12-31",
+    "title": "Frontend Mentor Alternatives: 5 Ways to Build Projects",
+    "description": "Frontend Mentor gives you designs to build, with Figma files mostly on Pro. Compare freeCodeCamp, The Odin Project, Full Stack Open, Exercism and Codecademy.",
+    "quickAnswer": "Frontend Mentor hands you a finished design and you build it, then compare your version with the original. It is practice, not teaching. If you are still learning HTML and CSS, start with freeCodeCamp. If you want a full path to web development with your own projects, follow The Odin Project. If you know JavaScript and want React and Node, take Full Stack Open. If you want your code reviewed, Exercism has volunteer mentors.",
+    "alternatives": [
+      {
+        "id": "freecodecamp",
+        "bestFor": "Learning before you practise",
+        "note": "A free curriculum where each certification ends in projects you build yourself. You get tests that check your work but no professional design to match."
+      },
+      {
+        "id": "the-odin-project",
+        "bestFor": "A complete free path",
+        "note": "A free, open-source curriculum that has you set up your own tools and build projects from early on. It takes months, and it expects you to read documentation and solve problems yourself."
+      },
+      {
+        "id": "full-stack-open",
+        "bestFor": "Moving on to React and Node",
+        "note": "A free course from the University of Helsinki for people who can already program. It covers React, Node, testing and databases, and spends little time on visual design."
+      },
+      {
+        "id": "exercism",
+        "bestFor": "Feedback from a mentor",
+        "note": "Free exercises in many languages, with optional review by volunteers. It improves how you write JavaScript and does not involve layouts or design."
+      },
+      {
+        "id": "codecademy",
+        "bestFor": "Guided lessons in the browser",
+        "note": "You write code next to the instructions with nothing to install. The free plan covers basics, and most projects need a paid plan."
+      }
+    ],
+    "stayWith": "Stay with Frontend Mentor if you know the basics and need realistic designs for a portfolio. The free plan gives you images and a style guide for many challenges, and those marked Free+ include the Figma file. Consider Pro only if you want to practise from design files, which is how many teams work.",
+    "faqs": [
+      {
+        "q": "Is Frontend Mentor free?",
+        "a": "Yes, for many challenges. Free users normally get images and a style guide. Figma files and premium challenges are part of Pro, except on Free+ challenges."
+      },
+      {
+        "q": "Is Frontend Mentor good for beginners?",
+        "a": "Only once you have learned basic HTML and CSS. It gives you a design and not a lesson. Do freeCodeCamp's responsive web design section first."
+      },
+      {
+        "q": "Can I use Frontend Mentor projects in a portfolio?",
+        "a": "Yes, and many people do. Say where the design came from, and include at least one project that is your own idea."
+      },
+      {
+        "q": "Which alternative also teaches React?",
+        "a": "Full Stack Open, and later parts of freeCodeCamp and The Odin Project."
+      }
+    ]
+  },
+  "brilliant": {
+    "published": "2026-12-31",
+    "title": "Brilliant Alternatives: 6 Ways to Learn Maths and Science",
+    "description": "Brilliant's free plan opens only a couple of lessons a day. Compare Khan Academy, PhET, MIT OpenCourseWare, Wolfram Alpha, Project Euler and Kaggle Learn.",
+    "quickAnswer": "Brilliant teaches maths, science and computing through short puzzles. Its help pages say free users get two keys a day, each opening one lesson or practice set, so most people who look elsewhere want more for free. Khan Academy is the obvious first stop: full courses with practice, all free. For seeing how something works, use PhET simulations. For university depth, use MIT OpenCourseWare. If it is the puzzles you enjoy, try Project Euler.",
+    "alternatives": [
+      {
+        "id": "khan-academy",
+        "bestFor": "Full courses for free",
+        "note": "Lessons and practice from early maths to first-year college, with progress tracking. It explains more and plays less than Brilliant. It is the better choice if you have an exam."
+      },
+      {
+        "id": "phet-simulations",
+        "bestFor": "Seeing physics and chemistry happen",
+        "note": "Free interactive simulations from the University of Colorado Boulder. Change a value and watch what happens. They show ideas and do not form a course."
+      },
+      {
+        "id": "mit-opencourseware",
+        "bestFor": "Going to university level",
+        "note": "Real MIT lecture notes, problem sets and many videos, free and without an account. It is much harder than Brilliant and nothing guides you through it."
+      },
+      {
+        "id": "wolfram-alpha",
+        "bestFor": "Checking your working",
+        "note": "Solves equations and plots functions, with step-by-step solutions as a paid feature. Use it to check an answer after you have tried, or you will learn very little."
+      },
+      {
+        "id": "project-euler",
+        "bestFor": "Maths puzzles you solve with code",
+        "note": "Free problems that need both a mathematical idea and a short program. The first few are gentle and it gets hard quickly. There are no lessons."
+      },
+      {
+        "id": "kaggle",
+        "bestFor": "Practical data and machine learning",
+        "note": "Free short courses if Brilliant's data and AI lessons are what drew you in. You work with real datasets and need a little Python."
+      }
+    ],
+    "stayWith": "Stay with Brilliant if ten minutes of puzzles a day is what you will really keep up, or you are an adult coming back to maths for interest and not for an exam. Teachers and their students may qualify for free access through Brilliant for Educators.",
+    "faqs": [
+      {
+        "q": "Is Brilliant free?",
+        "a": "There is a free plan with limits. Brilliant says free users get two keys a day, work through courses in order and see some ads. Premium removes those limits."
+      },
+      {
+        "q": "Is Khan Academy better than Brilliant?",
+        "a": "For school subjects, exams and cost, yes. Brilliant is better at making you work out an idea yourself through puzzles."
+      },
+      {
+        "q": "What is the best free alternative to Brilliant?",
+        "a": "Khan Academy for courses, PhET for simulations and Project Euler for puzzles. All three are free."
+      },
+      {
+        "q": "How much does Brilliant Premium cost?",
+        "a": "Published figures differ by country and by offer, so check brilliant.org/subscribe. The yearly plan works out cheaper per month than paying monthly."
       }
     ]
   }

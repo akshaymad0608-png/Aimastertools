@@ -28,6 +28,7 @@ import { HeroBand } from '../components/home/HeroBand';
 import { TrustNumbers } from '../components/home/TrustNumbers';
 import { ListYourToolBanner } from '../components/home/ListYourToolBanner';
 import { WhyIndex } from '../components/home/WhyIndex';
+import { AlternativesSection } from '../components/home/AlternativesSection';
 import { TrendingToolsSection } from '../components/TrendingToolsSection';
 import { FeaturedCarousel } from '../components/home/FeaturedCarousel';
 import { BrowseHub } from '../components/home/BrowseHub';
@@ -572,6 +573,7 @@ const Home: React.FC = () => {
         but never invisible.
       */}
       <Reveal><WhyIndex /></Reveal>
+      <Reveal><AlternativesSection /></Reveal>
       <Reveal><ToolOfTheDay /></Reveal>
       <Reveal><TrendingToolsSection /></Reveal>
       <Reveal><FeaturedCarousel /></Reveal>

@@ -1,24 +1,47 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { resolveToolLink } from '../lib/affiliate/outbound';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Check, X, ExternalLink, Plus, Lock } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Check, X, ExternalLink, Plus } from 'lucide-react';
 import { MOCK_TOOLS } from '../data/tools';
-import { COMPARISON_PAIRS, ComparisonPair } from '../utils/pairs';
+import { COMPARISON_PAIRS, ComparisonPair, comparePath } from '../utils/pairs';
 import { Tool } from '../types';
 import SEO from '../components/SEO';
 import ToolLogo from '../components/ToolLogo';
 import { pricingBadgeClass } from '../utils/pricingBadge';
 
+/** prerender.mjs bakes the same four checks into the static page. */
+const CHECKS = [
+  { title: 'Start with one real task.', body: 'Give both tools the same job from your own work, not a demo prompt.' },
+  {
+    title: 'Read the free plan limits.',
+    body: "Freemium can mean a daily cap, a watermark or an older model. Check the vendor's pricing page on the day you decide.",
+  },
+  {
+    title: 'Look at what happens to your data.',
+    body: 'Find out whether your files are stored or used for training before you upload anything private.',
+  },
+  { title: 'Count the switching cost.', body: 'Templates, history and integrations rarely move across cleanly.' },
+];
+
 const Compare: React.FC = () => {
-  const navigate = useNavigate();
-  const [selectedToolIds, setSelectedToolIds] = useState<string[]>(() => {
-    const params = new URLSearchParams(window.location.search);
-    const toolsParam = params.get('tools');
-    if (toolsParam) {
-      return toolsParam.split(',').filter(Boolean).slice(0, 3);
-    }
-    return [];
-  });
+  const [searchParams] = useSearchParams();
+  const toolsParam = searchParams.get('tools') || '';
+  /** Ids from the URL that exist; an old or mistyped id is dropped. */
+  const idsFromUrl = useMemo(
+    () =>
+      [...new Set(toolsParam.split(','))].filter((id) => MOCK_TOOLS.some((t) => t.id === id)).slice(0, 3),
+    [toolsParam],
+  );
+  const [selectedToolIds, setSelectedToolIds] = useState<string[]>(idsFromUrl);
+
+  // The suggested pairs below link to this same page, so a click changes the
+  // query string without remounting the component.
+  useEffect(() => {
+    if (idsFromUrl.length === 0) return;
+    setSelectedToolIds(idsFromUrl);
+    window.scrollTo({ top: 0 });
+  }, [idsFromUrl]);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [isSelecting, setIsSelecting] = useState(false);
 
@@ -274,30 +297,37 @@ const Compare: React.FC = () => {
           </div>
         )}
 
-        {/*
-          Every ready-made comparison, linked.
+        <section className="mt-16 max-w-3xl" aria-labelledby="how-to-compare">
+          <h2 id="how-to-compare" className="text-xl font-bold text-[var(--color-text-primary)]">
+            How to compare two AI tools
+          </h2>
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+            {CHECKS.map((c) => (
+              <li key={c.title}>
+                <strong className="text-[var(--color-text-primary)]">{c.title}</strong> {c.body}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-[15px] text-[var(--color-text-secondary)]">
+            For more depth, read an{' '}
+            <Link to="/alternatives" className="text-[var(--color-primary)] underline">
+              alternatives guide
+            </Link>
+            .
+          </p>
+        </section>
 
-          The picker above builds its comparison in state and puts the result at
-          /compare?tools=a,b — a URL this site's robots.txt blocks. So the 296
-          head-to-head pages under /compare/ had no inbound link from anywhere:
-          not from here, not from the homepage, not from any tool page. Nothing
-          reachable pointed at them, which is what put them in Ahrefs' orphan
-          list. Pair pages already cross-link within a category; this is the
-          entrance to that cluster.
-
-          Rendered eagerly and grouped by category so the list reads as a
-          directory rather than 296 loose chips.
-        */}
+        {/* Suggested pairs, grouped by category. Each opens the table above. */}
         <section className="mt-16" aria-labelledby="ready-made">
           <h2
             id="ready-made"
             className="text-xl font-bold text-[var(--color-text-primary)]"
           >
-            Ready-made comparisons
+            Popular pairs to compare
           </h2>
           <p className="mt-2 max-w-2xl text-[14px] text-[var(--color-text-secondary)]">
-            {COMPARISON_PAIRS.length} head-to-head pages, already written — pricing
-            and what each tool does best.
+            Pick a pair and both columns fill in above. The rows come from each
+            tool&apos;s listing, so check the vendor&apos;s site before you decide.
           </p>
 
           <div className="mt-8 space-y-8">
@@ -307,7 +337,7 @@ const Compare: React.FC = () => {
                 <ul className="flex flex-wrap gap-2">
                   {pairs.map((p) => (
                     <li key={p.slug}>
-                      <Link to={`/compare/${p.slug}`} className="link-chip">
+                      <Link to={comparePath(p.a, p.b)} className="link-chip">
                         {p.a.name} vs {p.b.name}
                       </Link>
                     </li>

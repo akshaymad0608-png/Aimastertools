@@ -5,7 +5,8 @@ import { MOCK_TOOLS } from '../data/tools';
 import { PROMPT_LIBRARY } from '../data/prompts';
 import { Tool } from '../types';
 import SEO from '../components/SEO';
-import { pairsForTool } from '../utils/pairs';
+import { pairsForTool, comparePath } from '../utils/pairs';
+import { hasAlternativesGuide } from '../utils/curatedIds';
 import { slugify } from '../utils/slug';
 import ToolCard from '../components/ToolCard';
 import { ReviewsSection } from '../components/ReviewsSection';
@@ -242,14 +243,16 @@ const ToolDetail: React.FC = () => {
                   Compare and consider
                 </h3>
                 <ul className="flex flex-wrap gap-2">
-                  <li>
-                    <Link to={`/alternatives/${slugify(tool.id)}-alternatives`} className="link-chip">
-                      {tool.name} alternatives
-                    </Link>
-                  </li>
+                  {hasAlternativesGuide(tool.id) && (
+                    <li>
+                      <Link to={`/alternatives/${slugify(tool.id)}-alternatives`} className="link-chip">
+                        {tool.name} alternatives
+                      </Link>
+                    </li>
+                  )}
                   {pairsForTool(tool.id, 5).map((p) => (
                     <li key={p.slug}>
-                      <Link to={`/compare/${p.slug}`} className="link-chip">
+                      <Link to={comparePath(p.a, p.b)} className="link-chip">
                         {p.a.name} vs {p.b.name}
                       </Link>
                     </li>

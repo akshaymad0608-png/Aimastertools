@@ -27,8 +27,8 @@ const YEAR = new Date().getFullYear();
  */
 const LASTMOD = JSON.parse(readFileSync('data/sitemap-lastmod.json', 'utf8'));
 const PUBLISHED = JSON.parse(readFileSync('data/content-published.json', 'utf8'));
-const articleDates = (section, lastmodKey) => {
-  const published = PUBLISHED[section];
+const articleDates = (section, lastmodKey, ownDate) => {
+  const published = ownDate || PUBLISHED[section];
   const modified = LASTMOD[lastmodKey] || published;
   return { published, modified: modified < published ? published : modified };
 };
@@ -236,17 +236,7 @@ try {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ---- Build the route list --------------------------------------------------
-/* --------------------------------------------- alternatives & comparisons -- */
-
-/**
- * Built with the same grouping and slug rules as scripts/generate-sitemap.mjs.
- * If the two ever disagree, the sitemap points at URLs that were never
- * prerendered — which is exactly the state this is fixing.
- */
-const sameCategory = (tool) =>
-  TOOLS.filter((o) => o.category === tool.category && o.id !== tool.id).sort(
-    (a, b) => (b.rating || 0) - (a.rating || 0),
-  );
+/* ---------------------------------------------------------- alternatives -- */
 
 const toolLine = (t) =>
   `<li><a href="/tool/${esc(t.id)}"><strong>${esc(t.name)}</strong></a> — ${esc(
@@ -254,27 +244,33 @@ const toolLine = (t) =>
   )} (${esc(t.pricing || 'Pricing varies')})</li>`;
 
 /**
- * Hand-written alternatives pages (data/curatedAlternatives.json).
+ * Hand-written alternatives guides (data/curatedAlternatives.json).
  *
- * The rule above, same category sorted by rating, puts LeetCode next to Zed
- * and GitHub Copilot next to Roadmap.sh, so a templated page is not an honest
- * answer to "alternatives to X". A page with a curated list and written
- * guidance is indexed and listed in the sitemap; every other alternatives page
- * stays noindex. scripts/generate-sitemap.mjs reads the same file.
+ * A guide has a curated list and written advice, and is indexed. The ~640
+ * templated pages that listed the same category by rating are gone: they put
+ * LeetCode next to Zed, which is not an honest answer to "alternatives to X".
+ * vercel.json redirects their addresses to the tool page.
+ * scripts/generate-sitemap.mjs and scripts/sync-alternatives.mjs read the same file.
  */
 const CURATED_ALTERNATIVES = JSON.parse(readFileSync('data/curatedAlternatives.json', 'utf8'));
 const toolsById = new Map(TOOLS.map((t) => [t.id, t]));
 
 const curatedAlternativesHtml = (t, cur) => {
-  const alts = cur.alternatives.map((a) => ({ ...a, tool: toolsById.get(a.id) })).filter((a) => a.tool);
+  const alts = cur.alternatives
+    .map((a) => {
+      if (!a.id) return { ...a, href: a.url, rel: ' rel="nofollow noopener noreferrer"' };
+      const t = toolsById.get(a.id);
+      return t && { ...a, name: t.name, pricing: t.pricing, href: `/tool/${t.id}`, rel: '' };
+    })
+    .filter(Boolean);
   return (
     `<p style="font-size:16px;line-height:1.7">${esc(cur.quickAnswer)}</p>` +
     `<h2 style="font-size:20px;margin:24px 0 8px">${alts.length} alternatives to ${esc(t.name)}</h2>` +
     `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${alts
       .map(
         (a) =>
-          `<li><a href="/tool/${esc(a.tool.id)}"><strong>${esc(a.tool.name)}</strong></a> (${esc(
-            a.tool.pricing || 'Pricing varies',
+          `<li><a href="${esc(a.href)}"${a.rel}><strong>${esc(a.name)}</strong></a> (${esc(
+            a.pricing || 'Pricing varies',
           )}) — best for ${esc(a.bestFor.charAt(0).toLowerCase() + a.bestFor.slice(1))}. ${esc(a.note)}</li>`,
       )
       .join('')}</ul>` +
@@ -284,158 +280,21 @@ const curatedAlternativesHtml = (t, cur) => {
     cur.faqs
       .map((f) => `<h3 style="font-size:16px;margin:12px 0 4px">${esc(f.q)}</h3><p style="font-size:15px;color:#475569">${esc(f.a)}</p>`)
       .join('') +
-    `<p style="font-size:15px;line-height:1.6"><a href="/tool/${esc(t.id)}">Read the full ${esc(t.name)} review</a></p>`
+    `<p style="font-size:15px;line-height:1.6"><a href="/tool/${esc(t.id)}">See the ${esc(t.name)} listing</a> · <a href="/alternatives">All alternatives guides</a></p>`
   );
 };
 
-const ALTERNATIVES_ROUTES = TOOLS.map((t) => {
+const ALTERNATIVES_ROUTES = TOOLS.filter((t) => CURATED_ALTERNATIVES[t.id]).map((t) => {
   const cur = CURATED_ALTERNATIVES[t.id];
-  if (cur) {
-    return {
-      path: `/alternatives/${slugify(t.id)}-alternatives`,
-      noindex: false,
-      heading: `Best ${t.name} Alternatives`,
-      title: cur.title,
-      description: cur.description,
-      extraHtml: curatedAlternativesHtml(t, cur),
-      article: articleDates('alternatives', 'data/curatedAlternatives.json'),
-    };
-  }
-  const alts = sameCategory(t).slice(0, 8);
-  const cat = (t.category || 'AI').toLowerCase();
   return {
     path: `/alternatives/${slugify(t.id)}-alternatives`,
-    // Templated from the tool records; kept for visitors, out of the index.
-    // See the note in scripts/generate-sitemap.mjs.
-    noindex: true,
     heading: `Best ${t.name} Alternatives`,
-    title: pickTitle([
-      // Names run from three characters ("Poe", "n8n") to the high thirties,
-      // so the ladder has to reach in both directions.
-      `${alts.length} Best ${t.name} Alternatives and Competitors to Try in ${YEAR}`,
-      `${alts.length} Best ${t.name} Alternatives and Competitors, Compared (${YEAR})`,
-      `${alts.length} Best ${t.name} Alternatives and Competitors in ${YEAR}`,
-      `${alts.length} Best ${t.name} Alternatives to Try in ${YEAR} | Compared`,
-      `${alts.length} Best ${t.name} Alternatives and Competitors (${YEAR})`,
-      `${alts.length} Best ${t.name} Alternatives to Try in ${YEAR}`,
-      `${alts.length} Best ${t.name} Alternatives (${YEAR}) | AI Master Tools`,
-      `${alts.length} Best ${t.name} Alternatives in ${YEAR} | AI Master Tools`,
-      `${alts.length} Best ${t.name} Alternatives Compared (${YEAR})`,
-      `${alts.length} Best ${t.name} Alternatives (${YEAR}) — Compared`,
-      `${alts.length} Best ${t.name} Alternatives (${YEAR})`,
-      `Best ${t.name} Alternatives (${YEAR})`,
-    ], `/alternatives/${slugify(t.id)}-alternatives`),
-    description: clamp(
-      `Looking for an alternative to ${t.name}? Compare ${alts.length} other ${/tools?$/.test(cat) ? cat : `${cat} tools`} on pricing and what each one is actually good at.`,
-    ),
-    extraHtml: alts.length
-      ? `<p style="font-size:15px;color:#475569">${esc(t.name)} is a ${esc(cat)} tool${
-          t.pricing ? ` (${esc(t.pricing)})` : ''
-        }. These are the closest ${alts.length} alternatives in the same category, editor's picks first.</p>` +
-        `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${alts
-          .map(toolLine)
-          .join('')}</ul>` +
-        // Back to the tool this page is about, and across to each
-        // alternative's own round-up. Without the second list every
-        // /alternatives/* page had exactly one incoming link — the tool page
-        // that names it — and nothing tied the 654 of them together.
-        `<p style="font-size:15px;line-height:1.6"><a href="/tool/${esc(
-          t.id,
-        )}">Read the full ${esc(t.name)} review</a></p>` +
-        `<h2 style="font-size:20px;margin:24px 0 8px">Alternatives to each of these</h2>` +
-        `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${alts
-          .map(
-            (o) =>
-              `<li><a href="/alternatives/${slugify(o.id)}-alternatives">${esc(
-                o.name,
-              )} alternatives</a></li>`,
-          )
-          .join('')}</ul>`
-      : '',
+    title: cur.title,
+    description: cur.description,
+    extraHtml: curatedAlternativesHtml(t, cur),
+    article: articleDates('alternatives', 'data/curatedAlternatives.json', cur.published),
   };
 });
-
-// Pairs come from the name-deduped list — the same one utils/pairs.ts uses.
-//
-// This script and the sitemap used to pair from `byId` instead, which put 57
-// pairs on the site that the app cannot render: ComparePair resolves a slug
-// through MOCK_TOOLS, and every one of those 57 named a tool the name-dedup
-// had dropped. They shipped as prerendered shells that hydrated straight into
-// the not-found state, and the sitemap advertised all of them. Meanwhile 49
-// pairs the app does list were never prerendered at all.
-//
-// One list, three consumers: prerender, sitemap and utils/pairs.ts.
-const byCategory = new Map();
-for (const t of TOOLS) {
-  if (!byCategory.has(t.category)) byCategory.set(t.category, []);
-  byCategory.get(t.category).push(t);
-}
-
-const COMPARE_ROUTES = [];
-const seenPair = new Set();
-for (const list of byCategory.values()) {
-  const top = [...list].sort((p, q) => q.rating - p.rating).slice(0, 4);
-  for (let i = 0; i < top.length; i++) {
-    for (let j = i + 1; j < top.length; j++) {
-      const [x, y] = top[i].id.localeCompare(top[j].id) <= 0 ? [top[i], top[j]] : [top[j], top[i]];
-      const slug = `${slugify(x.id)}-vs-${slugify(y.id)}`;
-      if (seenPair.has(slug)) continue;
-      seenPair.add(slug);
-      const cat = (x.category || 'AI').toLowerCase();
-      COMPARE_ROUTES.push({
-        path: `/compare/${slug}`,
-        noindex: true,
-        // Read by comparesByTool below; stripped before the route is rendered.
-        pairIds: [x.id, y.id],
-        pairNames: [x.name, y.name],
-        heading: `${x.name} vs ${y.name}`,
-        title: pickTitle([
-          `${x.name} vs ${y.name} — Pricing and Features Compared (${YEAR})`,
-          `${x.name} vs ${y.name}: Which Is Better in ${YEAR}? | Compared`,
-          `${x.name} vs ${y.name} — Which One Should You Pick in ${YEAR}?`,
-          `${x.name} vs ${y.name}: Which Is Better? (${YEAR}) | Compared`,
-          `${x.name} vs ${y.name}: Which Is Better? (${YEAR})`,
-          `${x.name} vs ${y.name} — Which Is Better in ${YEAR}?`,
-          `${x.name} vs ${y.name}: Compared (${YEAR})`,
-          `${x.name} vs ${y.name} Compared (${YEAR})`,
-          `${x.name} vs ${y.name} (${YEAR})`,
-          `${x.name} vs ${y.name}`,
-        ], `/compare/${slug}`),
-        description: fitDescription(
-          `${x.name} vs ${y.name} compared on pricing and what each does best, so you can pick the right ${cat} tool.`,
-          DESC_TAILS,
-          `/compare/${slug}`,
-        ),
-        extraHtml:
-          `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${toolLine(x)}${toolLine(
-            y,
-          )}</ul>` +
-          `<p style="font-size:15px;color:#475569">Both are ${esc(cat)} tools; pricing is ${esc(
-            x.pricing || 'unlisted',
-          )} and ${esc(y.pricing || 'unlisted')} respectively.</p>`,
-      });
-    }
-  }
-}
-
-/**
- * Which compare pages each tool appears on.
- *
- * The 309 /compare/* pages and the 654 /alternatives/* pages are generated
- * from the catalogue and listed in sitemap.xml, but nothing on the site links
- * to either set — Ahrefs reported every one of them as an orphan. They are
- * also the two pages a reader of a tool page most plausibly wants next, so
- * the link belongs on the tool page on its own merits, not just for the
- * crawler. This index lets the tool route below name its own pairs without
- * walking COMPARE_ROUTES once per tool.
- */
-const comparesByTool = new Map();
-for (const r of COMPARE_ROUTES) {
-  for (const id of r.pairIds || []) {
-    if (!comparesByTool.has(id)) comparesByTool.set(id, []);
-    comparesByTool.get(id).push(r);
-  }
-}
 
 /* ------------------------------------ blog, collections, workflows, legal -- */
 
@@ -852,23 +711,15 @@ const FREE_ROUTES = [
 
 const routes = [
   {
-    // The nav names this, and 654 /alternatives/* pages existed with no index
-    // of their own — each reachable from a single tool page and nothing else.
     path: '/alternatives',
-    // No client-side route exists for the bare /alternatives URL (App.tsx only
-    // routes /alternatives/:slug), so it would render as a 404 once JS runs.
-    // Keep it out of the index; it stays as a crawlable list of the noindex pages.
-    noindex: true,
-    heading: 'AI tool alternatives',
+    heading: 'AI Tool Alternatives',
     keywords: 'AI tool alternatives, alternatives to AI tools, best AI tool alternatives, AI tool comparison, replace AI tools',
-    title: `AI Tool Alternatives (${YEAR}) — Compare Every Tool's Rivals`,
-    description:
-      'Find the closest alternatives to any AI tool in the directory — same category, compared on pricing and what each one is actually good at.',
-    extraHtml: ALTERNATIVES_ROUTES.length
-      ? `<ul style="columns:2;font-size:15px;line-height:1.8;color:#475569;padding-left:18px">${ALTERNATIVES_ROUTES.map(
-          (r) => `<li><a href="${r.path}">${esc(r.heading)}</a></li>`,
-        ).join('')}</ul>`
-      : '',
+    title: 'AI Tool Alternatives: Guides Written by Hand | AI Master Tools',
+    description: `${ALTERNATIVES_ROUTES.length} guides to replacing a tool you already use: what each alternative does better, what you give up, and when it makes sense to stay.`,
+    itemList: ALTERNATIVES_ROUTES.map((r) => ({ name: r.heading, path: r.path })),
+    extraHtml: `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${ALTERNATIVES_ROUTES.map(
+      (r) => `<li><a href="${r.path}"><strong>${esc(r.heading)}</strong></a>: ${esc(r.description)}</li>`,
+    ).join('')}</ul>`,
   },
   {
     path: '/categories',
@@ -885,11 +736,18 @@ const routes = [
     keywords: 'compare AI tools, AI tool comparison, AI tools side by side, best AI tools comparison, which AI tool is better',
     title: `Compare AI Tools Side by Side (${YEAR}) | AI Master Tools`,
     description: 'Compare any two AI tools side by side — category, pricing and free-to-start — so you can choose the right one without a free trial.',
-    extraHtml: COMPARE_ROUTES.length
-      ? `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${COMPARE_ROUTES.map(
-          (r) => `<li><a href="${r.path}">${esc(r.pairNames[0])} vs ${esc(r.pairNames[1])}</a></li>`,
-        ).join('')}</ul>`
-      : '',
+    extraHtml:
+      `<p style="font-size:16px;line-height:1.7">Add up to three tools and their category, pricing model and description line up in one table. It narrows a list down quickly. It does not decide for you, so use it with the checks below.</p>` +
+      `<h2 style="font-size:20px;margin:24px 0 8px">How to compare two AI tools</h2>` +
+      `<ol style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">` +
+      `<li><strong>Start with one real task.</strong> Give both tools the same job from your own work, not a demo prompt.</li>` +
+      `<li><strong>Read the free plan limits.</strong> Freemium can mean a daily cap, a watermark or an older model. Check the vendor's pricing page on the day you decide.</li>` +
+      `<li><strong>Look at what happens to your data.</strong> Find out whether your files are stored or used for training before you upload anything private.</li>` +
+      `<li><strong>Count the switching cost.</strong> Templates, history and integrations rarely move across cleanly.</li></ol>` +
+      `<h2 style="font-size:20px;margin:24px 0 8px">Guides that compare in more depth</h2>` +
+      `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${ALTERNATIVES_ROUTES.map(
+        (r) => `<li><a href="${r.path}">${esc(r.heading)}</a></li>`,
+      ).join('')}</ul>`,
   },
   {
     path: '/collections',
@@ -1006,22 +864,10 @@ const routes = [
             .map((o) => `<li><a href="/tool/${esc(o.id)}">${esc(o.name)}</a></li>`)
             .join('')}</ul>`
         : '';
-      // The tool's own alternatives round-up and head-to-head pages. Both are
-      // generated and in the sitemap, and until now nothing linked to either.
-      const altPage = `<p style="font-size:15px;line-height:1.6"><a href="/alternatives/${slugify(
-        t.id,
-      )}-alternatives">All ${esc(t.name)} alternatives, compared</a></p>`;
-      const pairs = comparesByTool.get(t.id) || [];
-      const compare = pairs.length
-        ? `<h2 style="font-size:20px;margin:24px 0 8px">${esc(t.name)} head to head</h2>` +
-          `<ul style="font-size:15px;line-height:1.7;color:#475569;padding-left:18px">${pairs
-            .map(
-              (r) =>
-                `<li><a href="${r.path}">${esc(r.pairNames[0])} vs ${esc(
-                  r.pairNames[1],
-                )}</a></li>`,
-            )
-            .join('')}</ul>`
+      const altPage = CURATED_ALTERNATIVES[t.id]
+        ? `<p style="font-size:15px;line-height:1.6"><a href="/alternatives/${slugify(
+            t.id,
+          )}-alternatives">${esc(t.name)} alternatives: our full guide</a></p>`
         : '';
       const title = alts.length
         ? `<h2 style="font-size:20px;margin:24px 0 8px">${esc(t.name)} alternatives</h2>`
@@ -1031,7 +877,7 @@ const routes = [
       const about =
         `<p style="font-size:16px;line-height:1.7">${esc(t.description || '')}</p>` +
         (isEditorialTool(t) ? `<p style="font-size:16px;line-height:1.7">${esc(t.longDescription)}</p>` : '');
-      return `${about}${title}${catLink}${list}${altPage}${compare}`;
+      return `${about}${title}${catLink}${list}${altPage}`;
     })(),
   })),
   // Category pages
@@ -1078,7 +924,6 @@ const routes = [
   // of one page, which is why they sit at position 70–82 collecting one or two
   // impressions each. They get their own titles and their own content here.
   ...ALTERNATIVES_ROUTES,
-  ...COMPARE_ROUTES,
   ...BLOG_ROUTES,
   ...COLLECTION_ROUTES,
   ...WORKFLOW_ROUTES,

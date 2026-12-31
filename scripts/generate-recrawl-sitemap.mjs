@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Builds public/sitemap-recrawl.xml: a TEMPORARY sitemap of pages that are
- * noindex on purpose (see generate-sitemap.mjs and prerender.mjs).
+ * Builds public/sitemap-recrawl.xml: a TEMPORARY sitemap of addresses Google
+ * should visit again: tool pages that are noindex on purpose, and the templated
+ * comparison and alternatives pages that were removed on 31 Dec 2026 and now
+ * redirect (vercel.json).
  *
  * Why it exists: the pruning deploy on 10 Oct 2026 added noindex to roughly
  * 1,500 thin pages (comparisons, non-curated alternatives, tool pages without a
@@ -26,6 +28,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://aimastertools.space';
 /** The day the noindex went live (PR #23). Honest, and later than the last crawl. */
 const NOINDEX_DATE = '2026-10-10';
+/** The day the templated comparison and alternatives pages were removed. */
+const REMOVED_DATE = '2026-12-31';
 
 const read = (rel) => {
   const p = resolve(ROOT, rel);
@@ -81,7 +85,7 @@ const unique = [...new Set(urls)];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${unique.map((u) => `  <url>\n    <loc>${esc(SITE + u)}</loc>\n    <lastmod>${NOINDEX_DATE}</lastmod>\n  </url>`).join('\n')}
+${unique.map((u) => `  <url>\n    <loc>${esc(SITE + u)}</loc>\n    <lastmod>${u.startsWith('/tool/') ? NOINDEX_DATE : REMOVED_DATE}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `;
 writeFileSync(resolve(ROOT, 'public/sitemap-recrawl.xml'), xml, 'utf8');

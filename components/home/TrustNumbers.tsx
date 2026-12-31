@@ -18,7 +18,7 @@ const FIGURES = [
   { value: TOOL_COUNT, label: 'tools indexed' },
   { value: CATEGORY_COUNT, label: 'categories' },
   { value: FREE_TOOL_COUNT, label: 'free or open source' },
-  { value: COMPARISON_PAIRS.length, label: 'head-to-head pages' },
+  { value: COMPARISON_PAIRS.length, label: 'ready-made comparisons' },
   { value: EARN_SITE_COUNT, label: 'ways to earn' },
 ];
 

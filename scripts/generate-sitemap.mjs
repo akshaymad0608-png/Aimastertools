@@ -156,15 +156,6 @@ const blogSlugs = pluck(read('data/blog.ts') || read('data/blogs.ts'), 'slug');
 const workflowIds = pluck(read('data/workflows.ts'), 'id').filter((id) => /^wf-/.test(id));
 
 /**
- * Comparison and alternatives pages. Both were previously unreachable:
- * comparisons only existed behind a query string that robots.txt blocks, and
- * the /alternatives/:slug route was linked from nowhere at all — the pages
- * rendered fine but no crawler could ever discover them. These are the two
- * highest-intent page types a directory can own, so they go in the sitemap.
- *
- * Mirrors utils/pairs.ts: top four tools per category, paired.
- */
-/**
  * Parsed the same way prerender.mjs parses it.
  *
  * This used to scan the file with a regex over fixed-size windows, which reads
@@ -204,38 +195,12 @@ const toolRecords = (() => {
  */
 const editorialToolIds = new Set(toolRecords.filter((t) => t.editorial).map((t) => t.id));
 
-// Pair from canonical tools only — the same list the tool URLs below use.
-//
-// Deduping by id alone let name-duplicates back in, and a pair naming one of
-// them is a URL the app cannot render: ComparePair resolves slugs through
-// MOCK_TOOLS, which drops exactly those tools. 57 such pairs were listed here
-// and prerendered as shells that hydrated into the not-found state.
+// One record per canonical tool: the same list the app builds its pages from.
 const canonicalSet = new Set(canonicalToolIds);
 const seenTool = new Set();
 const tools = toolRecords.filter(
   (t) => canonicalSet.has(t.id) && !seenTool.has(t.id) && seenTool.add(t.id),
 );
-
-const byCategory = new Map();
-for (const t of tools) {
-  if (!byCategory.has(t.category)) byCategory.set(t.category, []);
-  byCategory.get(t.category).push(t);
-}
-
-const comparisonSlugs = [];
-const seenPair = new Set();
-for (const list of byCategory.values()) {
-  const top = [...list].sort((p, q) => q.rating - p.rating).slice(0, 4);
-  for (let i = 0; i < top.length; i++) {
-    for (let j = i + 1; j < top.length; j++) {
-      const [x, y] = top[i].id.localeCompare(top[j].id) <= 0 ? [top[i], top[j]] : [top[j], top[i]];
-      const slug = `${slugify(x.id)}-vs-${slugify(y.id)}`;
-      if (seenPair.has(slug)) continue;
-      seenPair.add(slug);
-      comparisonSlugs.push(slug);
-    }
-  }
-}
 
 if (toolIds.length === 0) {
   console.error('\n  Sitemap aborted: no tool ids found in data/tools.ts.');
@@ -282,6 +247,7 @@ const urls = [
   { loc: '/', changefreq: 'daily', priority: '1.0', from: SRC_APP },
   { loc: '/categories', changefreq: 'weekly', priority: '0.9', from: SRC_CATS },
   { loc: '/collections', changefreq: 'weekly', priority: '0.8', from: SRC_COLL },
+  { loc: '/alternatives', changefreq: 'weekly', priority: '0.8', from: ['data/curatedAlternatives.json'] },
   { loc: '/compare', changefreq: 'monthly', priority: '0.8', from: SRC_TOOLS },
   { loc: '/find', changefreq: 'monthly', priority: '0.8', from: SRC_TOOLS },
   { loc: '/blog', changefreq: 'weekly', priority: '0.8', from: SRC_BLOG },
@@ -343,15 +309,9 @@ const urls = [
   })),
   // /workflows/wf-* are noindex (see WORKFLOW_ROUTES in prerender.mjs), so they
   // are not advertised here. workflowIds is still read for the summary line.
-  // /compare/<a>-vs-<b> and /alternatives/<tool>-alternatives are left out on
-  // purpose. All ~940 of them are assembled from the same one-line tool records,
-  // and AdSense rejected the site for "low-value content". They stay reachable
-  // for visitors but are noindex (prerender.mjs, components/SEO.tsx), so they
-  // must not be advertised here either.
-  //
-  // The exception is an alternatives page with a hand-written entry in
-  // data/curatedAlternatives.json: it has a curated list and its own guidance,
-  // is indexed (prerender.mjs, AlternativesPage), and so is listed here.
+  // Only hand-written guides (data/curatedAlternatives.json) exist under
+  // /alternatives/. The templated ones and every /compare/<a>-vs-<b> page were
+  // removed and redirect (vercel.json).
   ...curatedAlternativeIds.map((id) => ({
     loc: `/alternatives/${slugify(id)}-alternatives`,
     changefreq: 'monthly',
@@ -406,7 +366,7 @@ console.log(
     `collections ${collectionSlugs.length} · blog ${blogSlugs.length} · workflows ${workflowIds.length}`,
 );
 console.log(
-  `  excluded (noindex): comparisons ${comparisonSlugs.length} · alternatives ${canonicalToolIds.length - curatedAlternativeIds.length} (${curatedAlternativeIds.length} curated and indexed) · tool pages without a write-up ${canonicalToolIds.filter((id) => !editorialToolIds.has(id)).length}`,
+  `  alternatives guides ${curatedAlternativeIds.length}\n  excluded (noindex): tool pages without a write-up ${canonicalToolIds.filter((id) => !editorialToolIds.has(id)).length}`,
 );
 console.log(
   `  ${dated} with lastmod, git history ${HISTORY_OK ? 'used (snapshot refreshed)' : 'unavailable — dates taken from ' + SNAPSHOT_FILE}`,

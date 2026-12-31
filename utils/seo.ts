@@ -299,13 +299,3 @@ export const categorySchema = (category: CategoryStat, tools: Pick<Tool, 'id' | 
   isPartOf: { '@id': SITE_ID },
   mainEntity: itemListSchema(tools, `Best ${category.name} AI Tools`),
 });
-
-/** Compare pages: two named tools, one head-to-head page. */
-export const comparisonSchema = (a: Tool, b: Tool): Json => ({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: `${a.name} vs ${b.name} — Feature and Pricing Comparison`,
-  url: absoluteUrl(`/compare?tool1=${a.id}&tool2=${b.id}`),
-  isPartOf: { '@id': SITE_ID },
-  about: [toolSchema(a), toolSchema(b)],
-});

@@ -23,6 +23,9 @@ interface SEOProps {
   children?: React.ReactNode;
 }
 
+/** The path the HTML was served for. Its baked <title> is right for this path only. */
+const SERVED_PATH = typeof window !== 'undefined' ? window.location.pathname : '';
+
 const SEO: React.FC<SEOProps> = ({
   title,
   description,
@@ -43,6 +46,15 @@ const SEO: React.FC<SEOProps> = ({
     return () => reportPageIndexable(null);
   }, [noindex]);
 
+  // The browser shows the first <title> in the document, which is the baked one.
+  // Left in place after an in-app navigation, it kept the first page's title on
+  // the tab of every page visited after it.
+  React.useEffect(() => {
+    if (window.location.pathname !== SERVED_PATH) {
+      document.querySelector('title[data-prerendered="true"]')?.remove();
+    }
+  });
+
   const currentPath =
     typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/';
 
@@ -62,11 +74,12 @@ const SEO: React.FC<SEOProps> = ({
    * longer wrong one is what a renderer like Google reads.
    *
    * Reading the served title back makes the prerenderer the single source and
-   * keeps this component authoritative for client-side navigation, where no
-   * prerendered tag exists for the new route.
+   * keeps this component authoritative for client-side navigation, where the
+   * baked title belongs to another page.
    */
+  const onServedPath = typeof window !== 'undefined' && window.location.pathname === SERVED_PATH;
   const prerenderedTitle =
-    typeof document !== 'undefined'
+    onServedPath
       ? document.querySelector('title[data-prerendered="true"]')?.textContent?.trim()
       : undefined;
 
