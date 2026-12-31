@@ -25,7 +25,6 @@ const ToolDetail = lazy(() => import('./pages/ToolDetail'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const Compare = lazy(() => import('./pages/Compare'));
-const ComparePair = lazy(() => import('./pages/ComparePair'));
 const Categories = lazy(() => import('./pages/Categories'));
 // Pricing page removed
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
@@ -40,6 +39,7 @@ const WorkflowDetail = lazy(() => import('./pages/WorkflowDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const AlternativesPage = lazy(() => import('./pages/AlternativesPage'));
+const AlternativesIndex = lazy(() => import('./pages/AlternativesIndex'));
 
 const Discover = lazy(() => import('./pages/Discover'));
 const Collections = lazy(() => import('./pages/Collections'));
@@ -125,7 +125,6 @@ function App() {
                     <Route path="/blog" element={<BlogIndex />} />
                     <Route path="/blogs" element={<Navigate to="/blog" replace />} />
                     <Route path="/compare" element={<Compare />} />
-                    <Route path="/compare/:pair" element={<ComparePair />} />
                     <Route path="/categories" element={<Categories />} />
                     <Route path="/bookmarks" element={<Bookmarks />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -146,6 +145,7 @@ function App() {
                     <Route path="/free/:slug" element={<FreeCategory />} />
                     
                     <Route path="/category/:slug" element={<CategoryPage />} />
+                    <Route path="/alternatives" element={<AlternativesIndex />} />
                     <Route path="/alternatives/:slug" element={<AlternativesPage />} />
                                         <Route path="/workflows" element={<Workflows />} />
                     <Route path="/workflows/:id" element={<WorkflowDetail />} />

@@ -43,7 +43,7 @@ const About: React.FC = () => {
     { label: 'Tools indexed', value: TOOL_COUNT },
     { label: 'Categories', value: CATEGORY_COUNT },
     { label: 'Free or open source', value: FREE_TOOL_COUNT },
-    { label: 'Head-to-head comparisons', value: COMPARISON_PAIRS.length },
+    { label: 'Ready-made comparisons', value: COMPARISON_PAIRS.length },
     { label: 'Ways to earn listed', value: EARN_SITE_COUNT },
     { label: 'Guides written', value: BLOG_POSTS.length },
   ];

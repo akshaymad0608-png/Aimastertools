@@ -1,46 +1,64 @@
 import React, { useMemo } from 'react';
 import { resolveToolLink } from '../lib/affiliate/outbound';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { MOCK_TOOLS } from '../data/tools';
-import ToolCard from '../components/ToolCard';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import ToolLogo from '../components/ToolLogo';
 import { slugify } from '../utils/slug';
-import { pairsForTool } from '../utils/pairs';
+import { pairsForTool, comparePath } from '../utils/pairs';
 import { breadcrumbSchema, itemListSchema, faqSchema } from '../utils/seo';
 import { Tool } from '../types';
 import curatedAlternatives from '../data/curatedAlternatives.json';
 
 /**
- * Hand-written entries (data/curatedAlternatives.json), keyed by tool id.
- * prerender.mjs and scripts/generate-sitemap.mjs read the same file. A tool with
- * an entry gets a curated list and written guidance and is indexed; every other
- * alternatives page stays the templated, noindex version below.
+ * Hand-written alternatives guides (data/curatedAlternatives.json), keyed by
+ * tool id. prerender.mjs and scripts/generate-sitemap.mjs read the same file.
+ *
+ * Only tools with an entry have a page. The other 640-odd used to get a list
+ * assembled from their category; those pages said nothing the tool page does not
+ * already say, so they were removed and their addresses go to the tool page
+ * (vercel.json for a direct visit, the <Navigate> below inside the app).
  */
+/** `id` points at a listing; a product we do not list carries its own details. */
+type CuratedAlternative = { bestFor: string; note: string } & (
+  | { id: string }
+  | { name: string; url: string; pricing: string }
+);
 interface CuratedEntry {
   title: string;
   description: string;
   quickAnswer: string;
-  alternatives: { id: string; bestFor: string; note: string }[];
+  alternatives: CuratedAlternative[];
   stayWith: string;
   faqs: { q: string; a: string }[];
 }
 const CURATED = curatedAlternatives as Record<string, CuratedEntry>;
 
-/**
- * This page was a stub. It title-cased the URL to guess a tool name — breaking
- * on acronyms and ampersands exactly as the old category page did — and then
- * returned `MOCK_TOOLS.slice(0, 8)` for every tool, with a comment admitting it
- * was for demo purposes. All 639 alternatives pages showed an identical list.
- * Publishing that to a sitemap would have handed Google 639 duplicate pages,
- * which is worse than not having the pages at all.
- *
- * Alternatives are real now: same category first, then ranked by how many tags
- * they share with the subject, then by rating.
- */
+interface Row {
+  key: string;
+  name: string;
+  pricing: string;
+  bestFor: string;
+  note: string;
+  tool?: Tool;
+  url?: string;
+}
+
+const RowName: React.FC<{ row: Row; className?: string }> = ({ row, className }) =>
+  row.tool ? (
+    <Link to={`/tool/${row.tool.id}`} className={className}>
+      {row.name}
+    </Link>
+  ) : (
+    <a href={row.url} target="_blank" rel={resolveToolLink({ name: row.name, url: row.url ?? '' }).rel} className={className}>
+      {row.name}
+      <ExternalLink size={12} className="ml-1 inline" aria-label="(opens the vendor's site)" />
+    </a>
+  );
+
 const AlternativesPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
@@ -55,31 +73,16 @@ const AlternativesPage: React.FC = () => {
 
   const curated = tool ? CURATED[tool.id] : undefined;
 
-  const alternatives = useMemo<Tool[]>(() => {
-    if (!tool) return [];
-    if (curated) {
-      return curated.alternatives
-        .map((a) => MOCK_TOOLS.find((t) => t.id === a.id))
-        .filter((t): t is Tool => Boolean(t));
-    }
-    const subjectTags = new Set((tool.tags || []).map((t) => String(t).toLowerCase()));
-
-    const score = (candidate: Tool) => {
-      let s = 0;
-      if (candidate.category === tool.category) s += 100;
-      for (const tag of candidate.tags || []) {
-        if (subjectTags.has(String(tag).toLowerCase())) s += 10;
+  const rows = useMemo<Row[]>(() => {
+    if (!curated) return [];
+    return curated.alternatives.flatMap((a): Row[] => {
+      if ('id' in a) {
+        const t = MOCK_TOOLS.find((x) => x.id === a.id);
+        return t ? [{ key: t.id, name: t.name, pricing: t.pricing, bestFor: a.bestFor, note: a.note, tool: t }] : [];
       }
-      return s + candidate.rating;
-    };
-
-    return MOCK_TOOLS.filter((t) => t.id !== tool.id)
-      .map((t) => ({ tool: t, s: score(t) }))
-      .filter((x) => x.s >= 10)
-      .sort((x, y) => y.s - x.s)
-      .slice(0, 12)
-      .map((x) => x.tool);
-  }, [tool, curated]);
+      return [{ key: a.name, name: a.name, pricing: a.pricing, bestFor: a.bestFor, note: a.note, url: a.url }];
+    });
+  }, [curated]);
 
   if (!tool) {
     return (
@@ -103,41 +106,17 @@ const AlternativesPage: React.FC = () => {
     );
   }
 
-  const free = alternatives.filter(
-    (t) => t.pricing === 'Free' || t.pricing === 'Open Source' || t.pricing === 'Freemium',
-  );
-  const comparisons = pairsForTool(tool.id, 4);
+  if (!curated) return <Navigate to={`/tool/${tool.id}`} replace />;
 
-  const faqs = curated
-    ? curated.faqs.map((f) => ({ question: f.q, answer: f.a }))
-    : [
-    {
-      question: `What is the best alternative to ${tool.name}?`,
-      answer: alternatives.length
-        ? `${alternatives[0].name} is the closest match in our index — same category (${tool.category}), priced as ${alternatives[0].pricing.toLowerCase()}. Whether it suits you depends on which of ${tool.name}'s features you actually use.`
-        : `We do not currently list a close alternative to ${tool.name} in ${tool.category}.`,
-    },
-    {
-      question: `Is there a free alternative to ${tool.name}?`,
-      answer: free.length
-        ? `Yes — ${free.slice(0, 3).map((t) => t.name).join(', ')} ${free.length === 1 ? 'is' : 'are'} free or freemium. Free tiers usually carry limits on volume or output quality, so check what the tier includes before switching.`
-        : `Not in this category at present. Every alternative we list for ${tool.name} is paid.`,
-    },
-    {
-      question: `Why would I switch from ${tool.name}?`,
-      answer: `${tool.name} is listed as ${tool.pricing.toLowerCase()}. The usual reasons to look elsewhere are price, a missing feature, or wanting something narrower that does one job well rather than a whole suite.`,
-    },
-  ];
+  const free = rows.filter((r) => ['Free', 'Open Source', 'Freemium'].includes(r.pricing));
+  const comparisons = pairsForTool(tool.id, 4);
+  const faqs = curated.faqs.map((f) => ({ question: f.q, answer: f.a }));
 
   return (
     <main className="page-top min-h-screen bg-[var(--color-background)] pb-24">
       <SEO
-        title={curated ? curated.title : `${alternatives.length} Best ${tool.name} Alternatives (2026) — Free & Paid`}
-        description={
-          curated
-            ? curated.description
-            : `Real alternatives to ${tool.name}, drawn from ${tool.category}. Compare pricing and what each one does differently${free.length ? `, including ${free.length} free or freemium options` : ''}.`
-        }
+        title={curated.title}
+        description={curated.description}
         url={`/alternatives/${slugify(tool.id)}-alternatives`}
         keywords={[
           `${tool.name} alternatives`,
@@ -147,22 +126,22 @@ const AlternativesPage: React.FC = () => {
           `free ${tool.name} alternative`,
           `best ${tool.category} AI tools`,
         ]}
-        // A templated page is built from the tool records alone and is not
-        // indexed; one with a curated entry is (see scripts/generate-sitemap.mjs).
-        noindex={!curated}
         schema={[
           breadcrumbSchema([
-            { label: tool.name, path: `/tool/${tool.id}` },
-            { label: 'Alternatives' },
+            { label: 'Alternatives', path: '/alternatives' },
+            { label: tool.name },
           ]),
-          itemListSchema(alternatives, `Alternatives to ${tool.name}`),
+          itemListSchema(
+            rows.flatMap((row) => (row.tool ? [row.tool] : [])),
+            `Alternatives to ${tool.name}`,
+          ),
           faqSchema(faqs),
         ]}
       />
 
       <div className="container-custom">
         <Breadcrumbs
-          items={[{ label: tool.name, path: `/tool/${tool.id}` }, { label: 'Alternatives' }]}
+          items={[{ label: 'Alternatives', path: '/alternatives' }, { label: tool.name }]}
         />
 
         <PageHeader
@@ -172,11 +151,7 @@ const AlternativesPage: React.FC = () => {
               Alternatives to <em>{tool.name}</em>
             </>
           }
-          lede={
-            curated
-              ? `${alternatives.length} alternatives to ${tool.name}, chosen by hand for what each one does differently.`
-              : `${alternatives.length} tools that do a similar job, ranked by how closely they overlap with ${tool.name} rather than by who paid to be here.`
-          }
+          lede={`${rows.length} alternatives to ${tool.name}, chosen by hand for what each one does differently.`}
           action={
             <Link
               to={`/tool/${tool.id}`}
@@ -195,15 +170,14 @@ const AlternativesPage: React.FC = () => {
           }
           meta={
             <>
-              <span className="label-mono tabular-nums">{alternatives.length} alternatives</span>
+              <span className="label-mono tabular-nums">{rows.length} alternatives</span>
               <span className="label-mono tabular-nums">{free.length} free or freemium</span>
               <span className="label-mono">{tool.category}</span>
             </>
           }
         />
 
-        {curated && (
-          <section className="mt-10 max-w-3xl" aria-labelledby="quick-answer">
+        <section className="mt-10 max-w-3xl" aria-labelledby="quick-answer">
             <h2 id="quick-answer" className="rule-label mb-4">
               Quick answer
             </h2>
@@ -220,39 +194,27 @@ const AlternativesPage: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {curated.alternatives.map((a) => {
-                    const alt = alternatives.find((t) => t.id === a.id);
-                    if (!alt) return null;
-                    return (
-                      <tr key={a.id} className="border-b border-[var(--color-border)]">
-                        <td className="py-2 pr-4">
-                          <Link to={`/tool/${alt.id}`} className="font-medium text-[var(--color-primary)]">
-                            {alt.name}
-                          </Link>
-                        </td>
-                        <td className="py-2 pr-4 text-[var(--color-text-secondary)]">{alt.pricing}</td>
-                        <td className="py-2 text-[var(--color-text-secondary)]">{a.bestFor}</td>
-                      </tr>
-                    );
-                  })}
+                  {rows.map((row) => (
+                    <tr key={row.key} className="border-b border-[var(--color-border)]">
+                      <td className="py-2 pr-4">
+                        <RowName row={row} className="font-medium text-[var(--color-primary)]" />
+                      </td>
+                      <td className="py-2 pr-4 text-[var(--color-text-secondary)]">{row.pricing}</td>
+                      <td className="py-2 text-[var(--color-text-secondary)]">{row.bestFor}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
             <div className="mt-10 space-y-8">
-              {curated.alternatives.map((a) => {
-                const alt = alternatives.find((t) => t.id === a.id);
-                if (!alt) return null;
-                return (
-                  <article key={a.id}>
-                    <h3 className="title-sm text-[18px] text-[var(--color-text-primary)]">
-                      <Link to={`/tool/${alt.id}`}>{alt.name}</Link>
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
-                      {a.note}
-                    </p>
-                  </article>
-                );
-              })}
+              {rows.map((row) => (
+                <article key={row.key}>
+                  <h3 className="title-sm text-[18px] text-[var(--color-text-primary)]">
+                    <RowName row={row} />
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{row.note}</p>
+                </article>
+              ))}
             </div>
             <h2 className="rule-label mb-4 mt-12">When to stay with {tool.name}</h2>
             <p className="text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{curated.stayWith}</p>
@@ -260,22 +222,6 @@ const AlternativesPage: React.FC = () => {
               Plans, limits and prices change. Check each vendor&apos;s own site before you commit.
             </p>
           </section>
-        )}
-
-        {curated ? null : alternatives.length > 0 ? (
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {alternatives.map((alt, i) => (
-              <li key={alt.id}>
-                <ToolCard tool={alt} rank={i + 1} layout="vertical" />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-10 text-[15px] text-[var(--color-text-secondary)]">
-            Nothing in the index overlaps closely enough with {tool.name} to call it an
-            alternative. This page is excluded from search engines until that changes.
-          </p>
-        )}
 
         {comparisons.length > 0 && (
           <section className="mt-14" aria-labelledby="head-to-head">
@@ -285,7 +231,7 @@ const AlternativesPage: React.FC = () => {
             <ul className="flex flex-wrap gap-2">
               {comparisons.map((p) => (
                 <li key={p.slug}>
-                  <Link to={`/compare/${p.slug}`} className="link-chip">
+                  <Link to={comparePath(p.a, p.b)} className="link-chip">
                     {p.a.name} vs {p.b.name}
                   </Link>
                 </li>

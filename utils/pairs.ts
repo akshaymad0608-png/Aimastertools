@@ -3,17 +3,13 @@ import { Tool } from '../types';
 import { slugify } from './slug';
 
 /**
- * Head-to-head comparison pairs, generated from the catalogue.
+ * Suggested pairs for the comparison tool, generated from the catalogue.
  *
- * "X vs Y" is the highest-intent query a tools directory can rank for — the
- * person searching it has already narrowed to two options and wants someone to
- * break the tie. Until now the comparison page existed only at
- * `/compare?tools=a,b`. Query strings make a poor canonical, and this site's
- * own robots.txt blocks parameter URLs outright, so none of it was reachable
- * by a crawler.
- *
- * Pairs therefore get real paths — `/compare/chatgpt-vs-claude` — which can be
- * linked, crawled and listed in the sitemap.
+ * Each pair used to have its own /compare/<a>-vs-<b> page: 286 pages that put
+ * two one-line records next to each other. They were noindex, added nothing the
+ * comparison tool does not show, and were removed. A pair is now just a link
+ * that opens the tool with both columns filled; vercel.json redirects the old
+ * addresses there.
  */
 
 export interface ComparisonPair {
@@ -64,21 +60,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = (() => {
   return out;
 })();
 
-export const findPair = (slug: string | undefined): ComparisonPair | undefined => {
-  if (!slug) return undefined;
-  const target = slug.toLowerCase();
-  const direct = COMPARISON_PAIRS.find((p) => p.slug === target);
-  if (direct) return direct;
-
-  // Accept any two real tool ids joined by "-vs-", even a combination we did
-  // not pre-generate. Someone editing the URL should still land on a page.
-  const [left, right] = target.split('-vs-');
-  if (!left || !right) return undefined;
-  const a = MOCK_TOOLS.find((t) => slugify(t.id) === left);
-  const b = MOCK_TOOLS.find((t) => slugify(t.id) === right);
-  if (!a || !b || a.id === b.id) return undefined;
-  const [x, y] = orderPair(a, b);
-  return { slug: pairSlug(x, y), a: x, b: y, category: x.category };
+/** Opens the comparison tool with these two tools selected. */
+export const comparePath = (x: Tool, y: Tool): string => {
+  const [first, second] = orderPair(x, y);
+  return `/compare?tools=${first.id},${second.id}`;
 };
 
 /** Comparisons involving a given tool — used for internal linking. */

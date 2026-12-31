@@ -18,7 +18,8 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "test:outbound": "node scripts/tests/test-outbound.mjs",
-    "check": "npm run lint && npm run test:outbound"
+    "sync:alternatives": "node scripts/sync-alternatives.mjs",
+    "check": "npm run lint && npm run test:outbound && node scripts/sync-alternatives.mjs --check"
   },
   "dependencies": {
     "@google/genai": "^1.43.0",

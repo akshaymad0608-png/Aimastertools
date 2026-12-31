@@ -17,7 +17,9 @@
     { "source": "/workflows/s2", "destination": "/workflows", "permanent": true },
     { "source": "/workflows/s3", "destination": "/workflows", "permanent": true },
     { "source": "/workflows/s4", "destination": "/workflows", "permanent": true },
-    { "source": "/free/gaming-and-entertainment", "destination": "/free", "permanent": true }
+    { "source": "/free/gaming-and-entertainment", "destination": "/free", "permanent": true },
+    { "source": "/compare/:a((?:(?!-vs-).)+)-vs-:b", "destination": "/compare?tools=:a,:b", "permanent": true },
+    { "source": "/alternatives/:tool((?!(?:airtable|brilliant|chatgpt|claude|coursera|cursor|datacamp|dribbble|duolingo-max|edx|elevenlabs|fetcher-ai|frontend-mentor|full-stack-open|github-copilot|google-analytics-demo|google-colab|google-vids|grammarly|ibm-skillsbuild|jasper|kiro|ludo-ai|magnific-ai|material-design|merlin|midjourney|mistral-large|mit-opencourseware|novamira|otter-ai-automation|perplexity-assistant|phet-simulations|roadmap-sh|scispace-copilot|sqlbolt|the-odin-project|ux-planet|windmill|wix-adi|zed|zoko-automation)-alternatives$).+)-alternatives", "destination": "/tool/:tool", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },

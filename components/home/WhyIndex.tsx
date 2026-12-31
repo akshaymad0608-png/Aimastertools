@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { TOOL_COUNT } from '../../utils/stats';
-import { COMPARISON_PAIRS } from '../../utils/pairs';
 
 /**
  * The "service benefits" band from the Mayeen layout, which on a directory has
@@ -33,7 +32,7 @@ const REASONS = [
   {
     n: '03',
     title: 'Built to be compared, not browsed',
-    body: `${COMPARISON_PAIRS.length} head-to-head pages and an alternatives page for every tool, because the useful question is rarely "is this good" but "is this better than the one I have".`,
+    body: 'Put up to three tools side by side, or read an alternatives guide written by hand, because the useful question is rarely "is this good" but "is this better than the one I have".',
     to: '/compare',
     cta: 'Compare two tools',
   },
